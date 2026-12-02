@@ -2,9 +2,6 @@
   "npm": {
     "count": 1885
   },
-  "yarn": {
-    "count": 1842
-  },
   "berry": {
     "count": 1908
   },
@@ -14,9 +11,6 @@
   "pnpm": {
     "count": 1796
   },
-  "vlt": {
-    "count": 1609
-  },
   "bun": {
     "count": 1699
   },
@@ -24,7 +18,7 @@
     "count": 1569
   },
   "aube": {
-    "count": 1607
+    "count": 1624
   },
   "upm": {
     "count": 1646

@@ -1,10 +1,4 @@
 {
-  "npm": {
-    "count": 277
-  },
-  "yarn": {
-    "count": 279
-  },
   "berry": {
     "count": 276
   },
@@ -15,9 +9,6 @@
     "count": 277
   },
   "vlt": {
-    "count": 277
-  },
-  "bun": {
     "count": 277
   },
   "deno": {

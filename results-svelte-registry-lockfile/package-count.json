@@ -1,7 +1,4 @@
 {
-  "npm": {
-    "count": 59
-  },
   "vlt": {
     "count": 59
   },
@@ -9,9 +6,6 @@
     "count": 59
   },
   "cloudsmith": {
-    "count": 59
-  },
-  "github": {
     "count": 59
   },
   "jfrog": {

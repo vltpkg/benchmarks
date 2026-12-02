@@ -14,11 +14,6 @@
   "pnpm": {
     "count": 1787
   },
-  "vlt": {
-    "count": 1613,
-    "minCount": 1600,
-    "maxCount": 1617
-  },
   "bun": {
     "count": 1690
   },

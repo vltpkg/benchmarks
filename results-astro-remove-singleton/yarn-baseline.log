@@ -1,18 +1,23 @@
 warning package.json: No license field
 warning my-astro-project@0.0.1: No license field
 warning astro > tsconfck@3.1.6: unmaintained
-warning astro@5.18.2: The engine "pnpm" appears to be invalid.
-warning "astro > zod-to-ts@1.2.0" has unmet peer dependency "typescript@^4.9.4 || ^5.0.2".
-warning Workspaces can only be enabled in private projects.
-warning Ignored scripts due to flag.
-warning package.json: No license field
-warning my-astro-project@0.0.1: No license field
-warning astro@5.18.2: The engine "pnpm" appears to be invalid.
-warning "astro > zod-to-ts@1.2.0" has unmet peer dependency "typescript@^4.9.4 || ^5.0.2".
-warning Workspaces can only be enabled in private projects.
-warning Ignored scripts due to flag.
-warning my-astro-project@0.0.1: No license field
-warning Workspaces can only be enabled in private projects.
+error Couldn't find any versions for "@rollup/rollup-openbsd-x64" that matches "4.69.3"
+Error: Couldn't find any versions for "@rollup/rollup-win32-x64-gnu" that matches "4.69.3"
+    at MessageError.ExtendableBuiltin (/home/runner/.bench-pms/yarn/lib/node_modules/yarn/lib/cli.js:721:66)
+    at new MessageError (/home/runner/.bench-pms/yarn/lib/node_modules/yarn/lib/cli.js:750:123)
+    at NpmResolver.<anonymous> (/home/runner/.bench-pms/yarn/lib/node_modules/yarn/lib/cli.js:50353:13)
+    at Generator.next (<anonymous>)
+    at step (/home/runner/.bench-pms/yarn/lib/node_modules/yarn/lib/cli.js:310:30)
+    at /home/runner/.bench-pms/yarn/lib/node_modules/yarn/lib/cli.js:321:13
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error: Couldn't find any versions for "@rollup/rollup-linux-riscv64-musl" that matches "4.69.3"
+    at MessageError.ExtendableBuiltin (/home/runner/.bench-pms/yarn/lib/node_modules/yarn/lib/cli.js:721:66)
+    at new MessageError (/home/runner/.bench-pms/yarn/lib/node_modules/yarn/lib/cli.js:750:123)
+    at NpmResolver.<anonymous> (/home/runner/.bench-pms/yarn/lib/node_modules/yarn/lib/cli.js:50353:13)
+    at Generator.next (<anonymous>)
+    at step (/home/runner/.bench-pms/yarn/lib/node_modules/yarn/lib/cli.js:310:30)
+    at /home/runner/.bench-pms/yarn/lib/node_modules/yarn/lib/cli.js:321:13
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
 warning package.json: No license field
 warning my-astro-project@0.0.1: No license field
 warning astro > tsconfck@3.1.6: unmaintained

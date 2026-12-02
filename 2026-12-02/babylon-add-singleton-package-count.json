@@ -1,0 +1,23 @@
+{
+  "berry": {
+    "count": 1898
+  },
+  "zpm": {
+    "count": 2816
+  },
+  "pnpm": {
+    "count": 1788
+  },
+  "bun": {
+    "count": 1691
+  },
+  "deno": {
+    "count": 1561
+  },
+  "aube": {
+    "count": 1624
+  },
+  "upm": {
+    "count": 1638
+  }
+}

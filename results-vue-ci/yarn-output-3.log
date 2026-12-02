@@ -1,3 +1,7 @@
+error https://registry.yarnpkg.com/@rollup/rollup-openbsd-x64/-/rollup-openbsd-x64-4.69.3.tgz: Request failed "404 Not Found"
+error https://registry.yarnpkg.com/@rollup/rollup-win32-x64-gnu/-/rollup-win32-x64-gnu-4.69.3.tgz: Request failed "404 Not Found"
+error https://registry.yarnpkg.com/@rollup/rollup-linux-riscv64-musl/-/rollup-linux-riscv64-musl-4.69.3.tgz: Request failed "404 Not Found"
+error https://registry.yarnpkg.com/@rollup/rollup-openharmony-arm64/-/rollup-openharmony-arm64-4.69.3.tgz: Request failed "404 Not Found"
 warning " > @vitest/eslint-plugin@1.1.10" has unmet peer dependency "@typescript-eslint/utils@>= 8.0".
 warning " > @vue/test-utils@2.6.0" has unmet peer dependency "@vue/compiler-dom@3.x".
-warning Ignored scripts due to flag.
+error Error: ENOENT: no such file or directory, open '/home/runner/.cache/yarn/v6/npm-@rollup-rollup-linux-riscv64-musl-4.69.3-7db54a1e266bf497e8705204c514052a7b1a61bb-integrity/node_modules/@rollup/rollup-linux-riscv64-musl/.yarn-metadata.json'

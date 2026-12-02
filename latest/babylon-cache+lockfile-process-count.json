@@ -5,14 +5,14 @@
   "yarn": {
     "count": 1
   },
+  "berry": {
+    "count": 2
+  },
   "zpm": {
     "count": 2
   },
   "pnpm": {
     "count": 2
-  },
-  "vlt": {
-    "count": 6
   },
   "bun": {
     "count": 1

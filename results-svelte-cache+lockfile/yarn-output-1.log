@@ -1,4 +1,27 @@
 warning package.json: No license field
 warning demo@0.0.1: No license field
-warning Workspaces can only be enabled in private projects.
-warning Ignored scripts due to flag.
+error Couldn't find any versions for "@rollup/rollup-openbsd-x64" that matches "4.69.3"
+Error: Couldn't find any versions for "@rollup/rollup-win32-x64-gnu" that matches "4.69.3"
+    at MessageError.ExtendableBuiltin (/home/runner/.bench-pms/yarn/lib/node_modules/yarn/lib/cli.js:721:66)
+    at new MessageError (/home/runner/.bench-pms/yarn/lib/node_modules/yarn/lib/cli.js:750:123)
+    at NpmResolver.<anonymous> (/home/runner/.bench-pms/yarn/lib/node_modules/yarn/lib/cli.js:50353:13)
+    at Generator.next (<anonymous>)
+    at step (/home/runner/.bench-pms/yarn/lib/node_modules/yarn/lib/cli.js:310:30)
+    at /home/runner/.bench-pms/yarn/lib/node_modules/yarn/lib/cli.js:321:13
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error: Couldn't find any versions for "@rollup/rollup-openharmony-arm64" that matches "4.69.3"
+    at MessageError.ExtendableBuiltin (/home/runner/.bench-pms/yarn/lib/node_modules/yarn/lib/cli.js:721:66)
+    at new MessageError (/home/runner/.bench-pms/yarn/lib/node_modules/yarn/lib/cli.js:750:123)
+    at NpmResolver.<anonymous> (/home/runner/.bench-pms/yarn/lib/node_modules/yarn/lib/cli.js:50353:13)
+    at Generator.next (<anonymous>)
+    at step (/home/runner/.bench-pms/yarn/lib/node_modules/yarn/lib/cli.js:310:30)
+    at /home/runner/.bench-pms/yarn/lib/node_modules/yarn/lib/cli.js:321:13
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+Error: Couldn't find any versions for "@rollup/rollup-linux-riscv64-musl" that matches "4.69.3"
+    at MessageError.ExtendableBuiltin (/home/runner/.bench-pms/yarn/lib/node_modules/yarn/lib/cli.js:721:66)
+    at new MessageError (/home/runner/.bench-pms/yarn/lib/node_modules/yarn/lib/cli.js:750:123)
+    at NpmResolver.<anonymous> (/home/runner/.bench-pms/yarn/lib/node_modules/yarn/lib/cli.js:50353:13)
+    at Generator.next (<anonymous>)
+    at step (/home/runner/.bench-pms/yarn/lib/node_modules/yarn/lib/cli.js:310:30)
+    at /home/runner/.bench-pms/yarn/lib/node_modules/yarn/lib/cli.js:321:13
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
