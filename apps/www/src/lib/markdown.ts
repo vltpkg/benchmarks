@@ -15,7 +15,9 @@ import {
 } from "./figures";
 import { formatDuration, formatVersus } from "./findings";
 import { formatMs, type CountRow, type FixtureRow } from "./measurements";
-import { METHOD, RESOURCES, RUNNER, RUNNER_NOTE } from "./metadata";
+import { METHOD, REGIONS_NOTE, RESOURCES, RUNNER, RUNNER_NOTE } from "./metadata";
+import { regionLabel, runnerPhrase, summariseRuns, whereRunsRan } from "./regions";
+import { originRows, popLabel } from "./registries";
 import { rowsOf } from "./chart-model";
 import { rangeLabel, reportHref } from "./params";
 import type { TrendPoint } from "./load";
@@ -426,7 +428,43 @@ export const figureMarkdown = (report: ReportModel, origin: string): FigureMarkd
       "",
     ],
     "process-count": [counts(report, report.processCounts), ""],
+    "registry-origins": originsMarkdown(report),
   };
+};
+
+/** "Registries under test": where the runs came from, then what each registry is and how far it was. */
+const originsMarkdown = (report: ReportModel): string[] => {
+  if (report.region === null) return [];
+  const { current, runs } = report.region;
+  const summary = runs === null ? null : summariseRuns(runs);
+  const ms = (s: number | null) => (s === null ? "—" : `${Math.round(s * 1000)}ms`);
+  const rows = originRows([...report.ranked, ...report.unranked], summary?.registries ?? {});
+  const priced = rows.some((r) => r.deliveryPerGb !== null);
+  return [
+    `Measured from ${regionLabel(current)}: ${whereRunsRan(summary)}.${summary !== null && summary.edges.length > 0 ? ` Cloudflare answered the runners from ${summary.edges.join(", ")}.` : ""} First byte is the median time to the first byte of one request to each registry, taken after the benchmark from the same runners; it is a distance, not a result.`,
+    "",
+    table(
+      [
+        "Registry",
+        "Plan",
+        "Serves from",
+        "Region choice on this plan",
+        ...(priced ? ["Delivery per GB"] : []),
+        "First byte",
+        "CDN edge",
+      ],
+      rows.map((r) => [
+        label(report, r.tool),
+        r.plan ?? "—",
+        r.origin ?? "—",
+        r.regionChoice ?? "—",
+        ...(priced ? [r.deliveryPerGb ?? "—"] : []),
+        ms(r.ttfb),
+        r.pops.length === 0 ? "—" : r.pops.map(popLabel).join(", "),
+      ]),
+    ),
+    "",
+  ];
 };
 
 /**
@@ -502,8 +540,13 @@ export const runMarkdown = (report: ReportModel): string[] => {
   const fixtureCount = report.fixtures.length;
   return [
     `- Run: ${run.date}${run.isLatest ? " (the latest run)" : ` (not the latest run; the latest is ${run.latest})`}. Results regenerate nightly.`,
-    `- Measured: mean ${report.measure} time ${filters.fixture === null ? `across ${fixtureCount} ${fixtureCount === 1 ? "fixture" : "fixtures"}` : `on the ${fixtureLabel(filters.fixture)} fixture`}${scenario.averageOf === null ? "" : `, averaged over ${scenario.averageOf.scenarios.length} scenarios (derived, not measured)`}, on GitHub-hosted ubuntu-24.04-arm runners.${section.id === "registries" ? " Every registry is installed from with the same npm client." : ""}`,
+    `- Measured: mean ${report.measure} time ${filters.fixture === null ? `across ${fixtureCount} ${fixtureCount === 1 ? "fixture" : "fixtures"}` : `on the ${fixtureLabel(filters.fixture)} fixture`}${scenario.averageOf === null ? "" : `, averaged over ${scenario.averageOf.scenarios.length} scenarios (derived, not measured)`}, ${runnerPhrase(report.region)}.${section.id === "registries" ? " Every registry is installed from with the same npm client." : ""}`,
     `- Filters in effect:`,
+    ...(report.region === null
+      ? []
+      : [
+          `  - region: ${report.region.current} (${regionLabel(report.region.current)}); this run published ${report.region.available.join(", ")}`,
+        ]),
     `  - fixture: ${filters.fixture === null ? `all (${report.fixtures.join(", ")})` : filters.fixture}`,
     `  - trend window: ${filters.window.custom ? "custom" : rangeLabel(filters.range).toLowerCase()}, ${filters.window.from} to ${filters.window.to}`,
     `  - trend metric: ${METRIC_TEXT[metric].name}`,
@@ -549,6 +592,7 @@ export const referenceMarkdown = (report: ReportModel, origin: string): string[]
     "",
     RUNNER_NOTE,
     "",
+    ...(report.region === null ? [] : [REGIONS_NOTE, ""]),
     "## Data & source",
     "",
     ...report.raw.map((r) => `- Raw results, ${r.label} (JSON): ${r.href}`),
@@ -651,6 +695,10 @@ export const reportMarkdown = (report: ReportModel, origin: string): string => {
     if (footprint.items.some((i) => i.id === "process-count")) {
       add("### Spawned processes", "", ...body("process-count"));
     }
+  }
+
+  if (items.has("registry-origins")) {
+    add("## Where it ran", "", "### Registries under test", "", ...body("registry-origins"));
   }
 
   add(...referenceMarkdown(report, origin));

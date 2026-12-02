@@ -41,6 +41,11 @@ const viewParams = [
     "One fixture; absent means all of them. One the scenario did not publish is a 400.",
   ),
   query(
+    "region",
+    { type: "string", pattern: "^[a-z]{2,8}$" },
+    "Registries only: the region the registry benchmarks were run from, e.g. `eu`; absent means `na`, the default. A region the run did not publish is a 400. Ignored in the other sections.",
+  ),
+  query(
     "range",
     { type: "string", enum: PRESETS.map((p) => p.value), default: "1m" },
     `Trend window in rolling calendar days ending at the run: today (the run alone), 1w (7), 1m (30), 1y (365) or all (every published run up to it). Legacy day counts ${LEGACY_RANGES.join(", ")} are still accepted.`,

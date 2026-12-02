@@ -17,9 +17,9 @@ taking no new measurements.
 ## Environment
 
 We currently only test a `linux` runner, the most common GitHub Actions
-environment. The workflow label is read from the workflows themselves — all six
-benchmark jobs in `.github/workflows/benchmark.yaml` and
-`.github/workflows/reprocess.yml` set `runs-on: ubuntu-24.04-arm`:
+environment. The workflow label is read from the workflows themselves — every
+package-manager and task-runner job in `.github/workflows/benchmark.yaml`, and
+every job in `.github/workflows/reprocess.yml`, sets `runs-on: ubuntu-24.04-arm`:
 
 - Workflow label: `ubuntu-24.04-arm`
 - VM: Linux (Ubuntu 24.04)
@@ -38,6 +38,11 @@ not measurements taken here.
 > published methodology was describing a different machine than the one
 > producing the numbers. If you are comparing these results against your own,
 > that difference matters more than any of the figures above.
+
+The registry benchmarks are the exception: they run once **per region**
+(North America and Europe), each on a runner pinned to that region by the
+`REGISTRY_RUNNERS` repository variable, and record where they actually ran.
+See [Regions in docs/METHODOLOGY.md](docs/METHODOLOGY.md#regions).
 
 We may add Mac/Windows in the future but it will likely exponentially increase the already slow run time of the suite (**~40min**).
 
@@ -106,12 +111,17 @@ Registry benchmarking is available in the `registry-clean` and `registry-lockfil
 
 - `npm` (`https://registry.npmjs.org/`)
 - `vlt` (`https://registry.vlt.io/vlt-benchmarks/npm/`)
-- `aws` (CodeArtifact benchmark registry)
+- `aws` (CodeArtifact benchmark registry, `us-east-1`)
+- `cloudsmith` (`CLOUDSMITH_REGISTRY`)
+- `github` (GitHub Packages, `GH_REGISTRY`)
+- `jfrog` (JFrog Artifactory, `JFROG_REGISTRY`)
 
 Defaults:
 
-- Local and CI run `npm,vlt,aws` by default for `registry-*` variations.
+- Local and CI run all six by default for `registry-*` variations.
 - You can limit registries with `--registries` (wrapper) or `BENCH_INCLUDE_REGISTRY` (script-level env).
+- `--region=<id>` (or `BENCH_REGION`) files the results under that region
+  (`<variation>@<region>`); it does not move the machine. CI sets it per region.
 
 Examples:
 
@@ -121,6 +131,11 @@ Examples:
 
 # Run only aws registry benchmarks (requires token)
 CODEARTIFACT_AUTH_TOKEN=<token> ./suite/bench run --variation=registry-clean --fixtures=next --registries=aws
+```
+
+```bash
+# File a run as Europe's (from a machine that is actually in Europe)
+./suite/bench run --variation=registry-clean --fixtures=next --registries=npm,vlt --region=eu
 ```
 
 Auth notes:

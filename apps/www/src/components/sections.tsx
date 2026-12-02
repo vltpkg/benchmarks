@@ -6,6 +6,7 @@ import { windowChange } from "@/lib/figures";
 import { formatDuration, formatVersus } from "@/lib/findings";
 import type { SectionId } from "@/lib/sections";
 import { fixtureLabel, toolLabel } from "@/lib/tools";
+import { popLabel, type OriginRow } from "@/lib/registries";
 import { DataTable, type Column, type Row } from "@/components/data-table";
 import { FixtureName, ToolName } from "@/components/tool-name";
 import { SparklineECharts } from "./charts-echarts-dots";
@@ -439,4 +440,94 @@ export const CountTable = ({
     }));
 
   return <DataTable id={id} columns={columns} rows={rows} />;
+};
+
+/* ------------------------------------------------------------------ */
+/* Where it ran (registries)                                           */
+/* ------------------------------------------------------------------ */
+
+/**
+ * What each registry is, beside how far it was: the plan the benchmark's
+ * account is on, where the vendor says it serves from, whether that plan can
+ * choose, and -- measured, from this region's runners -- the time to a first
+ * byte and the CDN edge that answered. The last two are distance, not results:
+ * one request each, after the benchmark, never part of a timed install.
+ */
+export const RegistryOrigins = ({
+  rows,
+  regionShort,
+}: {
+  rows: readonly OriginRow[];
+  regionShort: string;
+}) => {
+  const priced = rows.some((r) => r.deliveryPerGb !== null);
+  const columns: Column[] = [
+    { id: "tool", label: "Registry", name: "registry" },
+    { id: "plan", label: "Plan", name: "plan" },
+    { id: "origin", label: "Serves from", name: "serves from" },
+    { id: "choice", label: "Region choice on this plan", name: "region choice" },
+    ...(priced
+      ? [
+          {
+            id: "price",
+            label: "Delivery per GB",
+            name: "delivery per GB",
+            align: "right",
+          } as Column,
+        ]
+      : []),
+    {
+      id: "ttfb",
+      label: `First byte from ${regionShort}`,
+      name: `first byte from ${regionShort}`,
+      align: "right",
+    },
+    { id: "pop", label: "CDN edge", name: "CDN edge" },
+  ];
+  const text = (value: string | null, title: string) =>
+    value === null ? { sort: null, node: <Absent title={title} /> } : { sort: value, node: value };
+  const tableRows: Row[] = rows.map((r) => ({
+    id: r.tool,
+    cells: {
+      tool: {
+        sort: toolLabel(r.tool, "registries"),
+        node: <Tool tool={r.tool} section="registries" />,
+      },
+      plan: text(r.plan, "Not recorded"),
+      origin:
+        r.origin === null
+          ? { sort: null, node: <Absent title="Not recorded yet" /> }
+          : {
+              sort: r.origin,
+              node:
+                r.source === null ? (
+                  r.origin
+                ) : (
+                  <span>
+                    {r.origin}
+                    <a
+                      href={r.source.href}
+                      className={`${SUB} underline underline-offset-4 hover:text-foreground`}
+                    >
+                      {r.source.label}
+                    </a>
+                  </span>
+                ),
+            },
+      choice: text(r.regionChoice, "Not recorded"),
+      ...(priced ? { price: text(r.deliveryPerGb, "Not tracked yet") } : {}),
+      ttfb:
+        r.ttfb === null
+          ? { sort: null, node: <Absent title="No probe recorded from this region" /> }
+          : { sort: r.ttfb, node: <span className={MONO}>{Math.round(r.ttfb * 1000)}ms</span> },
+      pop:
+        r.pops.length === 0
+          ? { sort: null, node: <Absent title="No CDN header in the responses" /> }
+          : {
+              sort: r.pops.join(","),
+              node: <span className={MONO}>{r.pops.map(popLabel).join(", ")}</span>,
+            },
+    },
+  }));
+  return <DataTable id="registry-origins" columns={columns} rows={tableRows} />;
 };

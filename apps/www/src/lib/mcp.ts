@@ -27,6 +27,12 @@ const scenario = z
     "A scenario of the benchmark, e.g. clean or cache+lockfile, or average: the derived mean of them. list_benchmarks lists them.",
   );
 const fixture = z.string().min(1).describe("One fixture; omitted means all of them.");
+const region = z
+  .string()
+  .regex(/^[a-z]{2,8}$/, "A region id, e.g. na or eu.")
+  .describe(
+    "Registries only: the region the registry benchmarks were run from, e.g. eu; omitted means na.",
+  );
 const tools = z.array(z.string().min(1)).describe("Tool keys, e.g. bun, npm; omitted means all.");
 
 export const inputs = {
@@ -36,6 +42,7 @@ export const inputs = {
     scenario,
     date: date.optional().describe("A published run; omitted means the latest."),
     fixture: fixture.optional(),
+    region: region.optional(),
     hide: tools.optional().describe("Tools left out of the tables; rankings still count them."),
     metric: z.enum(METRICS).optional().describe("What the trend holds. Only total is measured."),
   }),
@@ -48,6 +55,7 @@ export const inputs = {
       .optional()
       .describe("Window end, a published date. Omitted: the 30 days to the latest run."),
     fixture: fixture.optional(),
+    region: region.optional(),
     metric: z.enum(METRICS).optional(),
     exclude: z
       .array(z.string().regex(/^([^@]+@)?\d{4}-\d{2}-\d{2}$/, "YYYY-MM-DD or tool@YYYY-MM-DD."))
@@ -119,6 +127,7 @@ export const getResults = async (
   const query = loadReportParams({
     date: args.date,
     fixture: args.fixture,
+    region: args.region,
     hide: list(args.hide),
     metric: args.metric,
   });
@@ -135,6 +144,7 @@ export const getHistory = async (
 ): Promise<ToolResult> => {
   const query = loadReportParams({
     fixture: args.fixture,
+    region: args.region,
     from: args.from,
     to: args.to,
     metric: args.metric,

@@ -39,7 +39,7 @@ export const GET = async (
   try {
     const search = new URL(request.url).searchParams;
     const asked = loadReportParams(search);
-    const { fixture, date } = asked;
+    const { fixture, date, region } = asked;
     const figure = ogFigure(search.get("figure"));
     const client = dataClient();
     const index = await client.getIndex();
@@ -52,11 +52,12 @@ export const GET = async (
       query:
         figure === null
           ? /* A one-run trend window: the card draws no trend, so none is fetched. */
-            { ...defaults, fixture, date, from: run, to: run }
+            { ...defaults, fixture, date, region, from: run, to: run }
           : {
               ...defaults,
               fixture,
               date,
+              region,
               hide: asked.hide,
               range: asked.range,
               from: asked.from,

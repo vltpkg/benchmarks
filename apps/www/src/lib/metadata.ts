@@ -129,6 +129,14 @@ export const RESOURCES = [
 export const RUNNER_NOTE =
   "The label is read from the workflow. The remaining figures are GitHub's published specification for standard public runners, not measurements taken here.";
 
+/**
+ * Registry benchmarks are the one kind run from more than one place. Kept
+ * conditional ("can be run") on purpose: which regions ran on a night is in
+ * that night's data, and a registry page names the region it shows.
+ */
+export const REGIONS_NOTE =
+  "Registry benchmarks are the exception. They measure the network between the runner and each registry, so where the runner sits is part of the result: they can be run from more than one region (North America, and Europe), each on a runner pinned to that region, and every job records where it actually ran, from the cloud's own metadata, and which CDN edge answered it. A registry page names the region it shows and offers every other region its run published. Registry runs from before regions were recorded used the runner above, wherever GitHub placed it.";
+
 export const TRADEMARK =
   "All trademarks, logos and brand names are the property of their respective owners. All company, product and service names used on this site are for identification purposes only. Use of these names, trademarks and brands does not imply endorsement.";
 
