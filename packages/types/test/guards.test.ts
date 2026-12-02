@@ -2,10 +2,14 @@ import { describe, expect, it } from "vitest";
 import {
   benchmarkFileStem,
   DATE_KEY_PATTERN,
+  DEFAULT_REGION,
   FIXTURES,
   isDateKey,
   isFixture,
+  isRegionId,
   isVariation,
+  regionalVariation,
+  splitRegion,
   VARIATIONS,
 } from "../src/index.ts";
 
@@ -74,5 +78,41 @@ describe("benchmarkFileStem", () => {
     expect(benchmarkFileStem("astro", "cache+lockfile+node_modules")).toBe(
       "astro-cache+lockfile+node_modules",
     );
+  });
+});
+
+describe("regions", () => {
+  it("reads an unsuffixed variation as the default region, as every file before regions was", () => {
+    expect(splitRegion("registry-clean")).toEqual({ variation: "registry-clean", region: "na" });
+    expect(splitRegion("cache+lockfile")).toEqual({ variation: "cache+lockfile", region: "na" });
+    expect(DEFAULT_REGION).toBe("na");
+  });
+
+  it("splits a region suffix off a registry variation", () => {
+    expect(splitRegion("registry-clean@eu")).toEqual({ variation: "registry-clean", region: "eu" });
+    expect(splitRegion("registry-lockfile@apac")).toEqual({
+      variation: "registry-lockfile",
+      region: "apac",
+    });
+  });
+
+  it("leaves a malformed suffix alone rather than guessing a region", () => {
+    expect(splitRegion("registry-clean@EU").region).toBe("na");
+    expect(splitRegion("registry-clean@").variation).toBe("registry-clean@");
+    expect(splitRegion("@eu").variation).toBe("@eu");
+  });
+
+  it("publishes the default region without a suffix and round-trips the rest", () => {
+    expect(regionalVariation("registry-clean", "na")).toBe("registry-clean");
+    expect(regionalVariation("registry-clean", "eu")).toBe("registry-clean@eu");
+    expect(splitRegion(regionalVariation("registry-lockfile", "eu"))).toEqual({
+      variation: "registry-lockfile",
+      region: "eu",
+    });
+  });
+
+  it("accepts short lowercase ids only", () => {
+    expect(["na", "eu", "apac"].every(isRegionId)).toBe(true);
+    expect(["", "e", "EU", "eu-central-1", "toolongregion", 1].some(isRegionId)).toBe(false);
   });
 });

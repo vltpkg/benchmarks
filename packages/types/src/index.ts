@@ -135,6 +135,131 @@ export type RegistryName = "aws" | "cloudsmith" | "github" | "jfrog" | "npm" | "
 export type SeriesName = PackageManager | RegistryName;
 
 // ---------------------------------------------------------------------------
+// Regions -- where a `registry-*` benchmark ran from
+// ---------------------------------------------------------------------------
+
+/**
+ * Registry benchmarks measure the network between a runner and a registry, so
+ * where the runner sits changes the answer: a registry whose origin is in
+ * Dublin looks slow from Virginia and fast from Frankfurt. So the `registry-*`
+ * variations can be run from more than one region; nothing else is, because
+ * package-manager and task-runner variations measure the client.
+ *
+ * The default region is published exactly as before, WITHOUT a suffix:
+ * `next-registry-clean.json` is the North American run, as every registry file
+ * since 2026-02-27 has been. Any other region appends `@{region}` to the
+ * variation: `next-registry-clean@eu.json`. So the archive keeps one
+ * continuous series for the default region, and a reader that knows nothing of
+ * regions sees exactly what it saw before -- provided it ignores `@` variations
+ * (`apps/data`'s client projects them away unless a region is asked for).
+ *
+ * A region id is a short lowercase token. What it means -- which cloud region
+ * was asked for, and where the runner actually was -- is recorded per run in
+ * `/{date}/regions.json` ({@link RegionsFile}); this id is only the key.
+ */
+export type RegionId = string;
+
+/** The region published without a suffix: the one every registry run used before regions existed. */
+export const DEFAULT_REGION = "na";
+
+/** Joins a variation and a region in a published name: `registry-clean@eu`. */
+export const REGION_SEPARATOR = "@";
+
+/** What a region id may look like: `na`, `eu`, `apac`. */
+export const REGION_PATTERN = /^[a-z]{2,8}$/;
+
+export const isRegionId = (value: unknown): value is RegionId =>
+  typeof value === "string" && REGION_PATTERN.test(value);
+
+/**
+ * Split a published variation into the measured variation and its region.
+ *
+ * `registry-clean@eu` is `{ variation: "registry-clean", region: "eu" }`;
+ * anything without a well-formed suffix -- every variation published before
+ * regions, and every non-registry variation -- is in {@link DEFAULT_REGION}.
+ */
+export const splitRegion = (published: string): { variation: string; region: RegionId } => {
+  const at = published.lastIndexOf(REGION_SEPARATOR);
+  if (at <= 0) return { variation: published, region: DEFAULT_REGION };
+  const region = published.slice(at + 1);
+  if (!isRegionId(region)) return { variation: published, region: DEFAULT_REGION };
+  return { variation: published.slice(0, at), region };
+};
+
+/** The published name of a variation run from a region. The default region adds nothing. */
+export const regionalVariation = (variation: string, region: RegionId): string =>
+  region === DEFAULT_REGION ? variation : `${variation}${REGION_SEPARATOR}${region}`;
+
+// ---------------------------------------------------------------------------
+// /{date}/regions.json
+// ---------------------------------------------------------------------------
+
+/**
+ * One registry benchmark job: where it asked to run, where it found itself,
+ * and how far each registry was from there.
+ *
+ * Every field is optional. The record is gathered best-effort on the runner
+ * (cloud metadata, a Cloudflare trace, one timed request per registry) and a
+ * field the runner could not learn is left out, never guessed. No IP address
+ * is recorded.
+ */
+export interface RegionRun {
+  fixture?: string;
+  /** The measured variation, without a region suffix. */
+  variation?: string;
+  /** The workflow's description of the runner it asked for, e.g. `AWS eu-central-1 (Frankfurt)`. */
+  requested?: string;
+  /** `runner.arch` / `runner.os` as the Actions runner reported them. */
+  arch?: string;
+  os?: string;
+  cpus?: number;
+  memoryMb?: number;
+  /** From the cloud's instance metadata service, where one answered. */
+  cloud?: {
+    provider?: string;
+    region?: string;
+    zone?: string;
+    instanceType?: string;
+  };
+  /** The Cloudflare data centre that answered the runner, from `/cdn-cgi/trace`. */
+  edge?: {
+    colo?: string;
+    country?: string;
+  };
+  /**
+   * One request to each registry's base URL, taken after the benchmark so it
+   * cannot warm anything the benchmark measures. Seconds, from curl.
+   */
+  registries?: {
+    [registry: string]:
+      | {
+          status?: number;
+          connect?: number;
+          tls?: number;
+          ttfb?: number;
+          total?: number;
+          /** The CDN point of presence, where a response header names one. */
+          pop?: string;
+        }
+      | undefined;
+  };
+}
+
+/** Everything one region's jobs reported on one date. */
+export interface RegionRuns {
+  runs: RegionRun[];
+}
+
+/**
+ * `/{date}/regions.json`: region id to its jobs.
+ *
+ * Absent on every date before regions were introduced, where every registry
+ * run came from a GitHub-hosted runner whose location was not recorded. Treat
+ * it as optional on any date.
+ */
+export type RegionsFile = { [region: string]: RegionRuns | undefined };
+
+// ---------------------------------------------------------------------------
 // /{date}/{fixture}-{variation}.json  -- hyperfine output
 // ---------------------------------------------------------------------------
 

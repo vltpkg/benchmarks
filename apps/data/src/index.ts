@@ -21,12 +21,24 @@ export {
   packageCountFile,
   parseDataFile,
   processCountFile,
+  REGIONS_FILE,
   SUMMARY_DIR,
   summaryPath,
   VERSIONS_FILE,
   type FileKind,
   type ParsedDataFile,
 } from "./paths.ts";
+export {
+  isRegional,
+  projectEntry,
+  projectIndex,
+  projectManifest,
+  projectSummary,
+  projectVariation,
+  publishedRegions,
+  publishedVariation,
+  REGIONAL_PREFIX,
+} from "./regions.ts";
 export { scanRoots } from "./scan.ts";
 export {
   buildSummary,
