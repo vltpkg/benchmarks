@@ -1,4 +1,10 @@
 {
+  "npm": {
+    "count": 62
+  },
+  "yarn": {
+    "count": 63
+  },
   "berry": {
     "count": 62
   },
@@ -18,6 +24,9 @@
     "count": 63
   },
   "aube": {
+    "count": 62
+  },
+  "upm": {
     "count": 62
   }
 }

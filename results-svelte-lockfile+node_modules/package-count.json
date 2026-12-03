@@ -1,4 +1,10 @@
 {
+  "npm": {
+    "count": 59
+  },
+  "yarn": {
+    "count": 60
+  },
   "berry": {
     "count": 59
   },

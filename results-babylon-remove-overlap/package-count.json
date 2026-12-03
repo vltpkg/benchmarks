@@ -1,4 +1,10 @@
 {
+  "npm": {
+    "count": 1876
+  },
+  "yarn": {
+    "count": 1832
+  },
   "berry": {
     "count": 1897
   },
@@ -7,6 +13,9 @@
   },
   "pnpm": {
     "count": 1787
+  },
+  "vlt": {
+    "count": 1601
   },
   "bun": {
     "count": 1690

@@ -1,8 +1,4 @@
 warning package.json: No license field
 warning demo@0.0.1: No license field
-error https://registry.yarnpkg.com/@rollup/rollup-linux-riscv64-musl/-/rollup-linux-riscv64-musl-4.69.3.tgz: Request failed "404 Not Found"
-error https://registry.yarnpkg.com/@rollup/rollup-openharmony-arm64/-/rollup-openharmony-arm64-4.69.3.tgz: Request failed "404 Not Found"
-error https://registry.yarnpkg.com/@rollup/rollup-openbsd-x64/-/rollup-openbsd-x64-4.69.3.tgz: Request failed "404 Not Found"
-error https://registry.yarnpkg.com/@rollup/rollup-win32-x64-gnu/-/rollup-win32-x64-gnu-4.69.3.tgz: Request failed "404 Not Found"
 warning Workspaces can only be enabled in private projects.
-error Error: ENOENT: no such file or directory, open '/home/runner/.cache/yarn/v6/npm-@rollup-rollup-linux-riscv64-musl-4.69.3-7db54a1e266bf497e8705204c514052a7b1a61bb-integrity/node_modules/@rollup/rollup-linux-riscv64-musl/.yarn-metadata.json'
+warning Ignored scripts due to flag.

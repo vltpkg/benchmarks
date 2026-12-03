@@ -2,7 +2,7 @@
 cwd:
 /home/runner/work/benchmarks/benchmarks/suite/fixtures/astro
 package.json:
--rw-r--r-- 1 runner runner 247 Dec  2 10:29 package.json
+-rw-r--r-- 1 runner runner 247 Dec  2 22:55 package.json
 yarn path:
 /home/runner/.yarn/switch/bin/yarn
 yarn version:
@@ -17,7 +17,7 @@ yarn@6.0.0-rc.20
 cwd:
 /home/runner/work/benchmarks/benchmarks/suite/fixtures/astro
 package.json:
--rw-r--r-- 1 runner runner 247 Dec  2 10:34 package.json
+-rw-r--r-- 1 runner runner 247 Dec  2 22:59 package.json
 yarn path:
 /home/runner/.yarn/switch/bin/yarn
 yarn version:
