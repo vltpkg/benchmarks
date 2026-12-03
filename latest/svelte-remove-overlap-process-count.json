@@ -5,12 +5,6 @@
   "yarn": {
     "count": 1
   },
-  "berry": {
-    "count": 1
-  },
-  "zpm": {
-    "count": 2
-  },
   "pnpm": {
     "count": 2
   },

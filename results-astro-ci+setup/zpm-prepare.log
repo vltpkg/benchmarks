@@ -2,7 +2,7 @@
 cwd:
 /home/runner/work/benchmarks/benchmarks/suite/fixtures/astro
 package.json:
--rw-r--r-- 1 runner runner 247 Dec  2 22:56 package.json
+-rw-r--r-- 1 runner runner 247 Dec  3 10:29 package.json
 yarn path:
 /home/runner/.yarn/switch/bin/yarn
 yarn version:
@@ -17,7 +17,97 @@ yarn@6.0.0-rc.20
 cwd:
 /home/runner/work/benchmarks/benchmarks/suite/fixtures/astro
 package.json:
--rw-r--r-- 1 runner runner 247 Dec  2 23:01 package.json
+-rw-r--r-- 1 runner runner 247 Dec  3 10:29 package.json
+yarn path:
+/home/runner/.yarn/switch/bin/yarn
+yarn version:
+1.22.22
+canary version:
+6.0.0-rc.20
+packageManager (before):
+set packageManager=yarn@6.0.0-rc.20:
+packageManager (after):
+yarn@6.0.0-rc.20
+[zpm prepare]
+cwd:
+/home/runner/work/benchmarks/benchmarks/suite/fixtures/astro
+package.json:
+-rw-r--r-- 1 runner runner 247 Dec  3 10:29 package.json
+yarn path:
+/home/runner/.yarn/switch/bin/yarn
+yarn version:
+1.22.22
+canary version:
+6.0.0-rc.20
+packageManager (before):
+set packageManager=yarn@6.0.0-rc.20:
+packageManager (after):
+yarn@6.0.0-rc.20
+[zpm prepare]
+cwd:
+/home/runner/work/benchmarks/benchmarks/suite/fixtures/astro
+package.json:
+-rw-r--r-- 1 runner runner 247 Dec  3 10:29 package.json
+yarn path:
+/home/runner/.yarn/switch/bin/yarn
+yarn version:
+1.22.22
+canary version:
+6.0.0-rc.20
+packageManager (before):
+set packageManager=yarn@6.0.0-rc.20:
+packageManager (after):
+yarn@6.0.0-rc.20
+[zpm prepare]
+cwd:
+/home/runner/work/benchmarks/benchmarks/suite/fixtures/astro
+package.json:
+-rw-r--r-- 1 runner runner 247 Dec  3 10:29 package.json
+yarn path:
+/home/runner/.yarn/switch/bin/yarn
+yarn version:
+1.22.22
+canary version:
+6.0.0-rc.20
+packageManager (before):
+set packageManager=yarn@6.0.0-rc.20:
+packageManager (after):
+yarn@6.0.0-rc.20
+[zpm prepare]
+cwd:
+/home/runner/work/benchmarks/benchmarks/suite/fixtures/astro
+package.json:
+-rw-r--r-- 1 runner runner 247 Dec  3 10:29 package.json
+yarn path:
+/home/runner/.yarn/switch/bin/yarn
+yarn version:
+1.22.22
+canary version:
+6.0.0-rc.20
+packageManager (before):
+set packageManager=yarn@6.0.0-rc.20:
+packageManager (after):
+yarn@6.0.0-rc.20
+[zpm prepare]
+cwd:
+/home/runner/work/benchmarks/benchmarks/suite/fixtures/astro
+package.json:
+-rw-r--r-- 1 runner runner 247 Dec  3 10:30 package.json
+yarn path:
+/home/runner/.yarn/switch/bin/yarn
+yarn version:
+1.22.22
+canary version:
+6.0.0-rc.20
+packageManager (before):
+set packageManager=yarn@6.0.0-rc.20:
+packageManager (after):
+yarn@6.0.0-rc.20
+[zpm prepare]
+cwd:
+/home/runner/work/benchmarks/benchmarks/suite/fixtures/astro
+package.json:
+-rw-r--r-- 1 runner runner 247 Dec  3 10:34 package.json
 yarn path:
 /home/runner/.yarn/switch/bin/yarn
 yarn version:

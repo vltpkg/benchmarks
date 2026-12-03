@@ -5,12 +5,6 @@
   "yarn": {
     "count": 448
   },
-  "berry": {
-    "count": 447
-  },
-  "zpm": {
-    "count": 455
-  },
   "pnpm": {
     "count": 432
   },
@@ -19,9 +13,6 @@
   },
   "bun": {
     "count": 446
-  },
-  "deno": {
-    "count": 430
   },
   "aube": {
     "count": 429
