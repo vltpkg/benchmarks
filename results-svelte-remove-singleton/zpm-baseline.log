@@ -1,10 +1,8 @@
 ➤ · Yarn 6.0.0-rc.20
 ➤ ┌ Installing packages
-➤ │ @rollup/rollup-linux-riscv64-musl@npm:4.69.3: No candidates found for npm:4.69.3
-➤ │ Resolved 147 packages, fetched 79 packages (84.01 MiB)
-➤ └ Completed in 1s 425ms
+➤ │ Resolved 1 package, fetched 1 package (8.64 KiB)
+➤ └ Completed in 180ms
 ➤ · Yarn 6.0.0-rc.20
 ➤ ┌ Installing packages
-➤ │ @rollup/rollup-linux-riscv64-musl@npm:4.69.3: No candidates found for npm:4.69.3
-➤ │ Resolved 147 packages, fetched 79 packages (84.01 MiB)
-➤ └ Completed in 1s 339ms
+➤ │ Resolved 1 package, fetched 1 package (8.64 KiB)
+➤ └ Completed in 1s 318ms
