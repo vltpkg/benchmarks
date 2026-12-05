@@ -31,7 +31,14 @@ import {
 } from "@/components/report-shell";
 import { SelectionChips, type ServerChip } from "@/components/selection-chips";
 import { ShowAllTools, ToolsMenu } from "@/components/tools-menu";
-import { CountTable, Leaderboard, PerFixtureTable, TrendByTool } from "@/components/sections";
+import {
+  CountTable,
+  Leaderboard,
+  PerFixtureTable,
+  RegistryOrigins,
+  TrendByTool,
+} from "@/components/sections";
+import { SegmentedLinks } from "@/components/segmented";
 import { TOCMinimap } from "@/components/toc-minimap";
 import { FixtureName, ToolName } from "@/components/tool-name";
 import { formatDuration, longDate } from "@/lib/findings";
@@ -44,6 +51,15 @@ import { loadCatalog } from "@/lib/catalog";
 import { dataClient } from "@/lib/data";
 import { averagedNote, PER_PACKAGE_DERIVED } from "@/lib/markdown";
 import { loadReport } from "@/lib/report";
+import {
+  DEFAULT_REGION,
+  regionLabel,
+  regionShort,
+  runnerPhrase,
+  summariseRuns,
+  whereRunsRan,
+} from "@/lib/regions";
+import { originRows } from "@/lib/registries";
 import { withAverage } from "@/lib/scenarios";
 import { isSectionId, SECTION_DEFS, SECTIONS } from "@/lib/sections";
 import { fixtureLabel, toolLabel } from "@/lib/tools";
@@ -79,6 +95,7 @@ export const generateMetadata = async ({
     reportHref(`/og${path}`, {
       fixture,
       date,
+      region: query.region,
       ...(figure === null
         ? {}
         : { hide: query.hide, range: query.range, from: query.from, to: query.to }),
@@ -188,6 +205,10 @@ const Report = async ({
 
   const report = result.report;
   const { scenario, run, filters, finding, baseline, caveats, trend } = report;
+  const regionSummary =
+    report.region === null || report.region.runs === null
+      ? null
+      : summariseRuns(report.region.runs);
   const note = scenario.averageOf === null ? null : averagedNote(scenario.averageOf, longDate);
   const { date } = run;
   const { fixture, hide: hidden } = filters;
@@ -554,6 +575,31 @@ const Report = async ({
         />
       </Figure>
     ),
+    "registry-origins":
+      report.region === null ? null : (
+        <Figure
+          id="registry-origins"
+          kind="table"
+          level={level("registry-origins")}
+          title="Registries under test"
+          guide={
+            <>
+              Measured from {regionLabel(report.region.current)}: {whereRunsRan(regionSummary)}.
+              {regionSummary !== null && regionSummary.edges.length > 0
+                ? ` Cloudflare answered the runners from ${regionSummary.edges.join(", ")}.`
+                : ""}{" "}
+              First byte is the median time to the first byte of one request to each registry, sent
+              after the benchmark from the same runners: a distance, not a result. Plan and origin
+              are the benchmark account&apos;s, as each vendor describes them.
+            </>
+          }
+        >
+          <RegistryOrigins
+            rows={originRows([...ranked, ...report.unranked], regionSummary?.registries ?? {})}
+            regionShort={regionShort(report.region.current)}
+          />
+        </Figure>
+      ),
   };
 
   /* The non-default selections the menus beside them do not already show,
@@ -636,8 +682,7 @@ const Report = async ({
               ) : (
                 `, averaged over ${scenario.averageOf.scenarios.length} scenarios`
               )}
-              , from the run of {longDate(date)} on GitHub-hosted{" "}
-              <span className="whitespace-nowrap">ubuntu-24.04-arm</span> runners.
+              , from the run of {longDate(date)}, {runnerPhrase(report.region)}.
               {section === "registries"
                 ? " Every registry is installed from with the same npm client."
                 : ""}
@@ -651,26 +696,43 @@ const Report = async ({
             </>
           }
           action={
-            <div className="flex flex-wrap gap-2">
-              <Button
-                asChild
-                size="sm"
-                variant={run.isLatest ? "default" : "outline"}
-                data-narrative
-              >
-                <HeadingLink to="time-trend">
-                  <ChartLine aria-hidden />
-                  See performance over time
-                </HeadingLink>
-              </Button>
-              {run.isLatest ? null : (
-                <Button asChild size="sm">
-                  <PendingLink href={path}>
-                    See the latest run
-                    <ArrowRight aria-hidden />
-                  </PendingLink>
-                </Button>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+              {report.region === null || report.region.available.length < 2 ? null : (
+                <SegmentedLinks
+                  label="Measured from"
+                  options={report.region.available.map((r) => ({
+                    key: r,
+                    label: regionLabel(r),
+                    selected: r === report.region?.current,
+                    href: reportHref(path, {
+                      ...query,
+                      date: filters.date,
+                      region: r === DEFAULT_REGION ? null : r,
+                    }),
+                  }))}
+                />
               )}
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  asChild
+                  size="sm"
+                  variant={run.isLatest ? "default" : "outline"}
+                  data-narrative
+                >
+                  <HeadingLink to="time-trend">
+                    <ChartLine aria-hidden />
+                    See performance over time
+                  </HeadingLink>
+                </Button>
+                {run.isLatest ? null : (
+                  <Button asChild size="sm">
+                    <PendingLink href={path}>
+                      See the latest run
+                      <ArrowRight aria-hidden />
+                    </PendingLink>
+                  </Button>
+                )}
+              </div>
             </div>
           }
         />

@@ -131,4 +131,5 @@ export const slots = {
   "per-package-table": figure("per-package-table"),
   "package-count": figure("package-count"),
   "process-count": figure("process-count"),
+  "registry-origins": figure("registry-origins"),
 } satisfies Slots<Route>;

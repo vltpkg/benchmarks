@@ -8,8 +8,19 @@
  * and the same file is the source of the section lists this report refuses
  * to trust.
  */
-import { benchmarkFile, summaryVersions, type DataClient } from "@benchmarks/data";
-import type { Fixture, Versions } from "@benchmarks/types";
+import {
+  benchmarkFile,
+  publishedVariation,
+  summaryVersions,
+  type DataClient,
+} from "@benchmarks/data";
+import {
+  DEFAULT_REGION,
+  type Fixture,
+  type RegionId,
+  type RegionRun,
+  type Versions,
+} from "@benchmarks/types";
 import type { inferParserType } from "nuqs/server";
 import { publishedVariations } from "./catalog";
 import { rowsOf, toDenseSeries, type DenseSeries } from "./chart-model";
@@ -30,6 +41,7 @@ import {
 } from "./measurements";
 import { buildOutline, fixturesWith, type OutlineSection } from "./outline";
 import { reportHref, reportParams, trendWindow } from "./params";
+import { resolveRegion } from "./regions";
 import {
   DESCRIPTIONS,
   scenarioPath,
@@ -117,6 +129,16 @@ export interface ReportModel {
     /** Every published date, ascending. */
     readonly dates: readonly string[];
   };
+  /**
+   * Registries only (`null` elsewhere): which region's runs these numbers are
+   * from, which regions this run published, and where this region's jobs
+   * actually ran, as they recorded it (`null` on a date that recorded nothing).
+   */
+  readonly region: {
+    readonly current: RegionId;
+    readonly available: readonly RegionId[];
+    readonly runs: readonly RegionRun[] | null;
+  } | null;
   /** The scenario's page, unpinned. */
   readonly path: string;
   /** The selections in effect, as resolved: a value the report ignored is not here. */
@@ -274,8 +296,8 @@ const partialNotes = (tools: readonly string[], section: SectionId): ReportNote[
 export const loadReport = async ({
   section,
   scenario,
-  query,
-  client = dataClient(),
+  query: asked,
+  client: base = dataClient(),
 }: {
   section: string;
   scenario?: string;
@@ -284,12 +306,26 @@ export const loadReport = async ({
 }): Promise<ReportResult> => {
   if (!isSectionId(section)) return { status: "unknown-section", section };
   const def = SECTION_DEFS[section];
-  const index = await client.getIndex();
+  const index = await base.getIndex();
 
   /* A date the archive does not hold falls back to the latest, not to a 404. */
-  const pinned = query.date !== null && index.dates.includes(query.date) ? query.date : null;
+  const pinned = asked.date !== null && index.dates.includes(asked.date) ? asked.date : null;
   const date = pinned ?? index.latest;
   if (date === null || index.latest === null) return { status: "no-dates", section };
+
+  /*
+   * Registries can be run from more than one region; the page shows one at a
+   * time, through a client that names that region's files as the plain
+   * variations (apps/data, src/regions.ts) -- so everything below, the trend
+   * and the average included, is the same code for every region. A region this
+   * run did not publish is ignored, like a stale fixture. Elsewhere the
+   * parameter means nothing and is dropped.
+   */
+  const regions = section === "registries" ? await base.getPublishedRegions(date) : [];
+  const region = section === "registries" ? resolveRegion(asked.region, regions) : DEFAULT_REGION;
+  const query: ReportQuery = { ...asked, region: region === DEFAULT_REGION ? null : region };
+  const client = base.withRegion(region);
+  const recorded = section === "registries" ? await probe(() => client.getRegions(date)) : null;
 
   const entry = await client.getDirectoryEntry(date);
   const scenarios = scenariosFor(section, publishedVariations(entry));
@@ -342,6 +378,7 @@ export const loadReport = async ({
   const isScript = selected.kind === "other" && section === "task-runners";
 
   const outline = buildOutline({
+    registries: section === "registries",
     fixtures,
     packageCountFixtures: fixturesWith(entry.packageCounts, selected.variation).filter((f) =>
       fixtures.includes(f),
@@ -606,6 +643,14 @@ export const loadReport = async ({
               },
       },
       run: { date, latest: index.latest, isLatest: date === index.latest, dates: index.dates },
+      region:
+        section === "registries"
+          ? {
+              current: region,
+              available: regions.length === 0 ? [DEFAULT_REGION] : regions,
+              runs: recorded?.state === "present" ? (recorded.value[region]?.runs ?? null) : null,
+            }
+          : null,
       path,
       filters: {
         date: pinned,
@@ -701,13 +746,19 @@ export const loadReport = async ({
               fixture: b.fixture,
               scenario: selected.variation,
               label: fixtureLabel(b.fixture),
-              href: client.url(date, benchmarkFile(b.fixture as Fixture, selected.variation)),
+              href: client.url(
+                date,
+                benchmarkFile(b.fixture as Fixture, publishedVariation(selected.variation, region)),
+              ),
             }))
           : average.cells.map((c) => ({
               fixture: c.fixture,
               scenario: c.variation,
               label: `${fixtureLabel(c.fixture)} · ${c.variation}`,
-              href: client.url(date, benchmarkFile(c.fixture as Fixture, c.variation)),
+              href: client.url(
+                date,
+                benchmarkFile(c.fixture as Fixture, publishedVariation(c.variation, region)),
+              ),
             })),
       citation: {
         ...citeFor({ benchmark: def.label, scenario: selected.variation, date }),
@@ -724,6 +775,9 @@ export const loadReport = async ({
 export const ignoredSelection = (query: ReportQuery, report: ReportModel): string | null => {
   if (query.date !== null && report.filters.date === null) {
     return `No run was published on ${query.date}.`;
+  }
+  if (query.region !== null && report.region !== null && query.region !== report.region.current) {
+    return `No registry results from region "${query.region}" were published on ${report.run.date}. Regions: ${report.region.available.join(", ")}.`;
   }
   if (query.fixture !== null && report.filters.fixture === null) {
     return `The ${report.scenario.variation} scenario published no "${query.fixture}" fixture on ${report.run.date}. Fixtures: ${report.publishedFixtures.join(", ")}.`;

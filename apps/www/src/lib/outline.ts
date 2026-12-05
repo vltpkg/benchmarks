@@ -32,6 +32,12 @@ export interface OutlineInput {
   /** Fixtures with a process-count file for this variation. */
   readonly processCountFixtures: readonly string[];
   readonly isScript: boolean;
+  /**
+   * Registries only: add where the runs came from and what each registry is
+   * (plan, origin, whether the plan lets the account choose). Registry numbers
+   * depend on that in a way a client's do not, so they are not read alone.
+   */
+  readonly registries?: boolean;
 }
 
 const plural = (n: number, one: string, many: string): string => `${n} ${n === 1 ? one : many}`;
@@ -97,6 +103,15 @@ export const buildOutline = (input: OutlineInput): OutlineSection[] => {
       title: "Install footprint",
       summary: "What each tool actually put on disk, and how it got there",
       items: footprint,
+    });
+  }
+
+  if (input.registries === true) {
+    sections.push({
+      id: "where",
+      title: "Where it ran",
+      summary: "The region these runs came from, and where each registry serves from",
+      items: [table("registry-origins", "Registries under test")],
     });
   }
 

@@ -1,5 +1,13 @@
 import { mdxMarkdown, mdxSource } from "@/lib/mdx";
-import { METHOD, READING, RESOURCES, RUNNER, RUNNER_NOTE, TRADEMARK } from "@/lib/metadata";
+import {
+  METHOD,
+  READING,
+  REGIONS_NOTE,
+  RESOURCES,
+  RUNNER,
+  RUNNER_NOTE,
+  TRADEMARK,
+} from "@/lib/metadata";
 import type { SectionScenarios } from "@/lib/page-tree";
 import { DESCRIPTIONS, scenarioPath, stateParts } from "@/lib/scenarios";
 import { SECTION_DEFS, SECTIONS } from "@/lib/sections";
@@ -14,6 +22,8 @@ export const methodologyMarkdown = (scenarios: SectionScenarios, origin: string)
       ...RUNNER.map(([term, value]) => `- ${term}: \`${value}\``),
       "",
       RUNNER_NOTE,
+      "",
+      REGIONS_NOTE,
     ),
     Reading: lines(...READING.map((line) => `- ${line}`)),
     Scenarios: SECTIONS.map((section) =>

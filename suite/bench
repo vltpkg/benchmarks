@@ -62,7 +62,7 @@ AVAILABLE_REGISTRIES=(
 usage() {
   cat <<'EOF'
 Usage:
-  ./bench run [--fixtures=<list>] [--pms=<list>] [--variation=<list>] [--runs=<n>] [--warmup=<n>] [--chart] [--process] [--date=<yyyy-mm-dd>] [--clean]
+  ./bench run [--fixtures=<list>] [--pms=<list>] [--variation=<list>] [--region=<id>] [--runs=<n>] [--warmup=<n>] [--chart] [--process] [--date=<yyyy-mm-dd>] [--clean]
   ./bench chart [--fixtures=<list>] [--variation=<list>] [--date=<yyyy-mm-dd>] [--clean]
   ./bench process [--dry-run]
   ./bench list
@@ -72,6 +72,9 @@ Options:
   --pms         Comma or space-separated package managers (default: all)
   --registries  Comma-separated registries for registry-* variations (default: npm,vlt,aws,cloudsmith,github,jfrog)
   --variation   Comma or space-separated benchmark variations (default: clean)
+  --region      Region id recorded for registry-* variations (default: na). Any other
+                region writes <variation>@<region>/ and is published as such; it says
+                where the results are FILED, it does not move the machine. Same as BENCH_REGION.
   --runs      Hyperfine runs (default: scripts/variations/common.sh default)
   --warmup    Hyperfine warmup runs (default: scripts/variations/common.sh default)
   --timeout   Per-command timeout in seconds (default: 300)
@@ -91,6 +94,7 @@ Examples:
   ./bench run --fixtures=next --chart --process --runs=3
   ./bench run --variation=registry-clean --fixtures=next
   ./bench run --variation=registry-lockfile --registries=npm,vlt
+  ./bench run --variation=registry-clean --fixtures=next --registries=npm,vlt --region=eu
   CODEARTIFACT_AUTH_TOKEN=<token> ./bench run --variation=registry-clean --fixtures=next --registries=aws
   CLOUDSMITH_REGISTRY=<url> CLOUDSMITH_TOKEN=<token> ./bench run --variation=registry-clean --fixtures=next --registries=cloudsmith
   GH_REGISTRY=<url> GH_AUTH_TOKEN=<token> ./bench run --variation=registry-clean --fixtures=next --registries=github
@@ -315,6 +319,18 @@ clean_benchmarks_file() {
   fi
 }
 
+# The results folder (and published name) of a variation: registry-* runs from a
+# region other than the default are filed as <variation>@<region>. Mirrors
+# scripts/registry/region.sh, which is what actually names them.
+results_folder() {
+  local variation="$1"
+  if [[ "$variation" == registry-* && -n "${BENCH_REGION:-}" && "${BENCH_REGION}" != "na" ]]; then
+    echo "$variation@$BENCH_REGION"
+  else
+    echo "$variation"
+  fi
+}
+
 generate_chart_data() {
   local variation="$1"
   local date="$2"
@@ -327,17 +343,19 @@ generate_chart_data() {
   local copied=0
   local fixture
   for fixture in "${fixtures[@]}"; do
-    local src="$ROOT/results/$fixture/$variation/benchmarks.json"
+    local folder
+    folder="$(results_folder "$variation")"
+    local src="$ROOT/results/$fixture/$folder/benchmarks.json"
     if [[ -f "$src" ]]; then
-      cp "$src" "$results_dir/${fixture}-${variation}.json"
+      cp "$src" "$results_dir/${fixture}-${folder}.json"
       copied=1
     else
-      echo "Warning: Missing results for $fixture/$variation"
+      echo "Warning: Missing results for $fixture/$folder"
     fi
 
-    local count_src="$ROOT/results/$fixture/$variation/package-count.json"
+    local count_src="$ROOT/results/$fixture/$folder/package-count.json"
     if [[ -f "$count_src" ]]; then
-      cp "$count_src" "$results_dir/${fixture}-${variation}-package-count.json"
+      cp "$count_src" "$results_dir/${fixture}-${folder}-package-count.json"
     fi
   done
 
@@ -519,7 +537,7 @@ run_bench() {
     fi
 
     if [[ "$clean_results" -eq 1 ]]; then
-      clean_benchmarks_file "$ROOT/results/$fixture/$variation/benchmarks.json"
+      clean_benchmarks_file "$ROOT/results/$fixture/$(results_folder "$variation")/benchmarks.json"
     fi
     done
   done
@@ -636,7 +654,7 @@ case "$command" in
 
       if [[ "$CLEAN_RESULTS" -eq 1 ]]; then
         for fixture in "${fixtures[@]}"; do
-          clean_benchmarks_file "$ROOT/results/$fixture/$variation/benchmarks.json"
+          clean_benchmarks_file "$ROOT/results/$fixture/$(results_folder "$variation")/benchmarks.json"
         done
       fi
 
@@ -681,6 +699,14 @@ case "$command" in
           ;;
         --registries=*|--registry=*)
           REGISTRIES_INPUT="${1#*=}"
+          shift
+          ;;
+        --region)
+          export BENCH_REGION="${2:-}"
+          shift 2
+          ;;
+        --region=*)
+          export BENCH_REGION="${1#*=}"
           shift
           ;;
         --variation|--variations)

@@ -47,7 +47,13 @@ DATES.forEach((date, i) => {
     name: date,
     isLatest: false,
     fileCount: 0,
-    benchmarks: { astro: ["clean", "registry-clean"], babylon: ["clean", "registry-clean"] },
+    benchmarks:
+      i === DATES.length - 1
+        ? {
+            astro: ["clean", "registry-clean", "registry-clean@eu"],
+            babylon: ["clean", "registry-clean", "registry-clean@eu"],
+          }
+        : { astro: ["clean", "registry-clean"], babylon: ["clean", "registry-clean"] },
     packageCounts: { astro: ["clean"], babylon: ["clean"] },
     processCounts: {},
     hasChartData: false,
@@ -72,7 +78,31 @@ DATES.forEach((date, i) => {
     put(`${date}/${fixture}-registry-clean.json`, {
       results: [result("npm", 20 * scale), result("vlt", 8 * scale)],
     });
+    /* The latest run also ran registries from Europe, where npm is closer and vlt is not. */
+    if (date === DATES.at(-1)) {
+      put(`${date}/${fixture}-registry-clean@eu.json`, {
+        results: [result("npm", 12), result("vlt", 6), result("cloudsmith", 9)],
+      });
+    }
   }
+});
+/* Where the latest run's registry jobs ran: one region recorded, one not. */
+put(`${DATES.at(-1)}/regions.json`, {
+  eu: {
+    runs: FIXTURES.map((fixture) => ({
+      fixture,
+      variation: "registry-clean",
+      requested: "AWS eu-central-1 (Frankfurt)",
+      arch: "ARM64",
+      cpus: 4,
+      cloud: { provider: "aws", region: "eu-central-1", zone: "eu-central-1a" },
+      edge: { colo: "FRA", country: "DE" },
+      registries: {
+        npm: { status: 200, ttfb: fixture === "astro" ? 0.01 : 0.03, pop: "cloudflare:FRA" },
+        cloudsmith: { status: 200, ttfb: 0.04 },
+      },
+    })),
+  },
 });
 
 /** What `fetch` would answer for a URL on the fake data origin. */

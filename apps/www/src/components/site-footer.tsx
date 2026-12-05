@@ -38,7 +38,10 @@ const LINK =
  * 2. The original listed the processor as "4 cores (Ampere Altra Arm)". The
  *    model name has no source in this repository, so it is gone. The workflow
  *    label is read off .github/workflows/benchmark.yaml, which runs every
- *    benchmark job on ubuntu-24.04-arm; Ubuntu 24.04 and arm64 follow from it.
+ *    package-manager and task-runner job on ubuntu-24.04-arm; Ubuntu 24.04 and
+ *    arm64 follow from it. Registry jobs are the exception: they run once per
+ *    region on the runner REGISTRY_RUNNERS names (ubuntu-24.04-arm when it is
+ *    unset), and record where they were -- see REGIONS_NOTE in lib/metadata.ts.
  *    The remaining figures are GitHub's published specification for standard
  *    public runners, attributed as such rather than stated as measured here.
  *

@@ -50,7 +50,12 @@ BENCH_RUNS="${BENCH_RUNS:=5}"
 # Per-command timeout in seconds (default: 5 minutes)
 BENCH_TIMEOUT="${BENCH_TIMEOUT:=300}"
 BENCH_LOGLEVEL="${BENCH_LOGLEVEL:=http}"
-BENCH_OUTPUT_FOLDER="$BENCH_RESULTS/$BENCH_FIXTURE/$BENCH_VARIATION"
+# Where the runner is, for registry variations only (see registry/region.sh).
+# The default region keeps the unsuffixed folder every registry run has used;
+# any other region writes to <variation>@<region>, the name it is published
+# under (next-registry-clean@eu.json).
+source "$BENCH_SCRIPTS/registry/region.sh"
+BENCH_OUTPUT_FOLDER="$BENCH_RESULTS/$BENCH_FIXTURE/$(bench_regional_variation "$BENCH_VARIATION")"
 # Marks every process this run starts, vlt's detached children included, so
 # waiting for (or stopping) vlt's background work only reaches this run's
 # processes, not another checkout's on the same machine. See vlt-background.sh.
@@ -67,37 +72,8 @@ fi
 # relying on any cached metadata, so we measure actual registry performance.
 BENCH_NPM_INSTALL="npm install --prefer-online --no-audit --no-fund --no-update-notifier --ignore-scripts --loglevel=$BENCH_LOGLEVEL $FORCE_FLAG"
 
-# Only the selected registries need their variables (checked below). With
-# `set -u`, the `${VAR#//}` expansions below abort on an unset one, so give the
-# optional registry URLs an empty default first: `--registries=npm` must run
-# without CLOUDSMITH_REGISTRY, GH_REGISTRY and JFROG_REGISTRY.
-CLOUDSMITH_REGISTRY="${CLOUDSMITH_REGISTRY:-}"
-GH_REGISTRY="${GH_REGISTRY:-}"
-JFROG_REGISTRY="${JFROG_REGISTRY:-}"
-
-# Registry definitions
-BENCH_REGISTRY_NPM_URL="https://registry.npmjs.org/"
-BENCH_REGISTRY_VLT_URL="https://registry.vlt.io/vlt-benchmarks/npm/"
-BENCH_REGISTRY_VLT_URL_NPMRC_KEY="${BENCH_REGISTRY_VLT_URL#http*://}"
-BENCH_REGISTRY_AWS_URL="https://vlt-451504312483.d.codeartifact.us-east-1.amazonaws.com/npm/code-artifact-benchmark-test/"
-BENCH_REGISTRY_AWS_NPMRC_KEY="${BENCH_REGISTRY_AWS_URL#http*://}"
-# Cloudsmith registry URL is injected without the protocol prefix
-# (e.g. "//example.com/..."), so we prepend "https:" for the registry config.
-# The auth .npmrc key uses the URL as-is (without protocol).
-BENCH_REGISTRY_CLOUDSMITH_URL="https:${CLOUDSMITH_REGISTRY:-}"
-BENCH_REGISTRY_CLOUDSMITH_NPMRC_KEY="${CLOUDSMITH_REGISTRY#//}"
-
-# GitHub registry URL is injected without the protocol prefix
-# (e.g. "//npm.pkg.github.com/..."), so we prepend "https:" for the registry config.
-# The auth .npmrc key uses the URL as-is (without protocol).
-BENCH_REGISTRY_GITHUB_URL="https:${GH_REGISTRY:-}"
-BENCH_REGISTRY_GITHUB_NPMRC_KEY="${GH_REGISTRY#//}"
-
-# JFrog registry URL is injected without the protocol prefix
-# (e.g. "//example.jfrog.io/..."), so we prepend "https:" for the registry config.
-# The auth .npmrc key uses the URL as-is (without protocol).
-BENCH_REGISTRY_JFROG_URL="https:${JFROG_REGISTRY:-}"
-BENCH_REGISTRY_JFROG_NPMRC_KEY="${JFROG_REGISTRY#//}"
+# Registry URLs and their .npmrc keys, shared with registry/runner-info.sh.
+source "$BENCH_SCRIPTS/registry/urls.sh"
 
 # Registry setup commands run in hyperfine --prepare (untimed, before each run).
 # Auth token is written as a literal placeholder so npm resolves it from env.

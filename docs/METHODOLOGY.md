@@ -284,6 +284,80 @@ performance. Registries observed in the published data: `npm`, `vlt`, `aws`,
 `aws` requires `CODEARTIFACT_AUTH_TOKEN`. Locally you can narrow the set with
 `--registries`.
 
+### Regions
+
+A registry benchmark measures the network between the runner and each
+registry as much as the registry itself, so **where the runner sits is part of
+the result**. Cloudsmith's Pro plan, for example, serves every repository from
+Dublin and cannot be moved; from a runner in Virginia each request crosses the
+Atlantic. So the `registry-*` variations are run once **per region**, each on a
+runner pinned to that region. Nothing else is: package-manager and task-runner
+variations measure the client and run once, on `ubuntu-24.04-arm`.
+
+**Which regions.** Two, chosen to be where most of each continent's compute
+and traffic already is, rather than next to any one registry:
+
+| id   | Region        | Pin its runners to                                |
+| ---- | ------------- | ------------------------------------------------- |
+| `na` | North America | US East (N. Virginia, `us-east-1` / `eastus`)     |
+| `eu` | Europe        | Frankfurt (`eu-central-1` / `germanywestcentral`) |
+
+Frankfurt hosts a region of every major cloud and one of the world's largest
+internet exchanges. Dublin (`eu-west-1`) would put the runner beside Cloudsmith's origin
+and is deliberately not the default. Asia-Pacific (`apac`) can be added the
+same way.
+
+**Publishing.** The default region, `na`, is published exactly as before,
+without a suffix (`next-registry-clean.json`), so the archive keeps one
+continuous series. Every other region appends `@<region>` to the variation:
+`next-registry-clean@eu.json`, `next-registry-clean@eu-package-count.json`.
+`apps/data`'s client shows one region at a time under the plain variation
+names, and hides the others; the site's registry pages take `?region=eu`.
+
+**Where it actually ran.** After its benchmark, each registry job runs
+`suite/scripts/registry/runner-info.sh`, which records, without any IP address:
+the cloud, region, zone and instance type from the cloud's instance metadata
+service (Azure, AWS or Google); the Cloudflare data centre that answered the
+runner; and, for each registry, the median of three timed requests to its base
+URL (connect, TLS, first byte) and the CDN point of presence a response header
+names. It runs after the benchmark so it cannot warm anything the benchmark
+measures. `process-results.sh` gathers every job's record into
+`/{date}/regions.json`, keyed by region. Before regions existed nothing was
+recorded; those runs used GitHub-hosted runners wherever GitHub placed them
+(GitHub-hosted Linux runners can land on Azure or AWS).
+
+**Configuring runners.** The workflow reads the `REGISTRY_RUNNERS` repository
+variable: a JSON object from region id to the `runs-on` value for that
+region's jobs and a description that is published as what was asked for.
+`{run_id}` is replaced with the workflow run id. Unset, only `na` runs, on
+`ubuntu-24.04-arm`, as before. For example, with [RunsOn](https://runs-on.com)
+stacks deployed in `us-east-1` and `eu-central-1`:
+
+```json
+{
+  "na": {
+    "runs-on": "runs-on={run_id}/cpu=4/ram=16/family=m8g/image=ubuntu24-full-arm64/spot=false/region=us-east-1",
+    "label": "AWS us-east-1 (N. Virginia), 4 vCPU Graviton"
+  },
+  "eu": {
+    "runs-on": "runs-on={run_id}/cpu=4/ram=16/family=m8g/image=ubuntu24-full-arm64/spot=false/region=eu-central-1",
+    "label": "AWS eu-central-1 (Frankfurt), 4 vCPU Graviton"
+  }
+}
+```
+
+or, with GitHub larger runners on Azure private networking (x64 only outside
+the US), a runner group per region:
+`{"na": {"runs-on": {"group": "registry-na"}, "label": "..."}, "eu": {...}}`.
+
+Use the same machine shape in every region, so the region is the only thing
+that changes between them. A region other than `na` is `continue-on-error`:
+if its runners fail, every other result still publishes and that region is
+missing for the night. A job waiting for a self-hosted runner that never comes
+waits in the queue, so watch a new region's first nights. The `regions`
+dispatch input runs a subset; anything but the default is a partial run and
+does not deploy.
+
 ## Script execution: the `run` fixture
 
 Spawning a process is a small part of any real build, but it is a workflow

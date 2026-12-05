@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { rowsOf, toTrendColumns, trendOf, type TrendRun } from "../src/lib/chart-model.ts";
 import { loadReportParams } from "../src/lib/params.ts";
 import { ignoredSelection, loadReport, type ReportModel } from "../src/lib/report.ts";
+import { reportMarkdown, runMarkdown } from "../src/lib/markdown.ts";
 import { DataClient } from "@benchmarks/data";
 import { loadScenario, loadSummaries, TREND_BUDGET } from "../src/lib/load.ts";
 import { DATA_URL, DATES, fakeFetch, fixtureClient, summarisedClient } from "./fixture-tree.ts";
@@ -265,5 +266,84 @@ describe("the trend's run detail by column", () => {
   it("is smaller than the runs it encodes", async () => {
     const runs = (await report("range=all")).trend.points.map(detail);
     expect(JSON.stringify(toTrendColumns(runs)).length).toBeLessThan(JSON.stringify(runs).length);
+  });
+});
+
+describe("registry regions", () => {
+  const registries = async (search = "") => {
+    const result = await load("registry-clean", search, "registries");
+    if (result.status !== "ok") throw new Error(result.status);
+    return result.report;
+  };
+
+  it("shows the default region, and says which regions the run published", async () => {
+    const r = await registries();
+    expect(r.region?.current).toBe("na");
+    expect(r.region?.available).toEqual(["na", "eu"]);
+    // Nothing recorded for na on this run: the page says so rather than guessing.
+    expect(r.region?.runs).toBeNull();
+    expect(r.tools).toEqual(["npm", "vlt"]);
+    expect(r.raw.map((f) => f.href)).toEqual([
+      `${DATA_URL}/2026-10-13/astro-registry-clean.json`,
+      `${DATA_URL}/2026-10-13/babylon-registry-clean.json`,
+    ]);
+  });
+
+  it("reads another region's files under the same scenario", async () => {
+    const r = await registries("region=eu");
+    expect(r.region?.current).toBe("eu");
+    expect(r.scenario.variation).toBe("registry-clean");
+    expect([...r.tools].sort()).toEqual(["cloudsmith", "npm", "vlt"]);
+    expect(r.leaderboard.find((row) => row.tool === "npm")?.mean).toBeCloseTo(12);
+    expect(r.region?.runs?.[0]?.cloud?.region).toBe("eu-central-1");
+    expect(r.raw.map((f) => f.href)).toEqual([
+      `${DATA_URL}/2026-10-13/astro-registry-clean%40eu.json`,
+      `${DATA_URL}/2026-10-13/babylon-registry-clean%40eu.json`,
+    ]);
+    expect(r.citation.path).toContain("region=eu");
+    expect(r.outline.at(-1)?.id).toBe("where");
+  });
+
+  it("never fills another region's trend with the default region's runs", async () => {
+    const r = await registries("region=eu&range=all");
+    const npm = rowsOf(r.trend.series).map((row) => row["npm"] ?? null);
+    // Only the latest run published Europe; the earlier runs are holes, not North America.
+    expect(npm.filter((v) => v !== null)).toHaveLength(1);
+  });
+
+  it("ignores a region the run did not publish, and a strict reader is told", async () => {
+    const query = loadReportParams(new URLSearchParams("region=apac"));
+    const r = await registries("region=apac");
+    expect(r.region?.current).toBe("na");
+    expect(ignoredSelection(query, r)).toMatch(/region "apac"/);
+    // ...and on an older run, Europe is ignored the same way.
+    const old = await registries("region=eu&date=2026-10-12");
+    expect(old.region).toMatchObject({ current: "na", available: ["na"] });
+  });
+
+  it("says where the runs came from, and what each registry is, in the twin", async () => {
+    const eu = await registries("region=eu");
+    const text = reportMarkdown(eu, "https://bench.test");
+    expect(runMarkdown(eu).join("\n")).toContain("measured from Europe, on AWS eu-central-1.");
+    expect(runMarkdown(eu).join("\n")).toContain(
+      "  - region: eu (Europe); this run published na, eu",
+    );
+    expect(text).toContain("## Where it ran");
+    expect(text).toContain(
+      "Measured from Europe: AWS eu-central-1. Cloudflare answered the runners from FRA.",
+    );
+    expect(text).toMatch(/\| Cloudsmith \| Pro \| Dublin, Ireland .* \| 40ms \| — \|/);
+    expect(text).toMatch(/\| registry\.npmjs\.org \| Free .* \| 20ms \| Cloudflare FRA \|/);
+    // The default region on this run recorded nothing, and says so.
+    const na = await registries();
+    expect(runMarkdown(na).join("\n")).toContain(
+      "on GitHub-hosted ubuntu-24.04-arm runners (location not recorded).",
+    );
+  });
+
+  it("means nothing outside registries", async () => {
+    const r = await report("region=eu");
+    expect(r.region).toBeNull();
+    expect(r.citation.path).not.toContain("region");
   });
 });

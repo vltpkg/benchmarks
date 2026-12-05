@@ -77,6 +77,13 @@ export const reportParams = {
   date: parseAsString,
   /** SERVER. One fixture; absent means all of them, averaged. */
   fixture: parseAsString,
+  /**
+   * SERVER. Registries only: the region the registry benchmarks were run from
+   * (`eu`). Absent means the default region, `na` -- the only one there was
+   * before regions -- so every existing link means what it meant. Anywhere
+   * else, and on a run that did not publish the region, it is ignored.
+   */
+  region: parseAsString,
   /** SERVER. A preset trend window, ending at the run shown; see `PRESETS`. */
   range: parseAsRange.withDefault("1m"),
   /** SERVER. An exact trend window. Both must be published dates; see `trendWindow`. */

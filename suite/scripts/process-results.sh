@@ -129,9 +129,29 @@ for fixture in next astro svelte vue large babylon; do
     done
 done
 
+# Every published name a registry variation has for this fixture: the plain
+# one (the default region) plus one per region that ran it, discovered from
+# the folders present -- results-<fixture>-registry-clean@eu/ (artifacts) or
+# <fixture>/registry-clean@eu/ (local). See scripts/registry/region.sh.
+registry_variations() {
+    local fixture=$1
+    local base dir name
+    for base in registry-clean registry-lockfile; do
+        echo "$base"
+        for dir in "results/results-$fixture-$base@"* "results/$fixture/$base@"*; do
+            [ -d "$dir" ] || continue
+            name="${dir##*/}"
+            name="${name#results-$fixture-}"
+            if [[ "$name" =~ ^$base@[a-z]{2,8}$ ]]; then
+                echo "$name"
+            fi
+        done
+    done | sort -u
+}
+
 # Process registry variation results
 for fixture in next astro svelte vue large babylon; do
-    for variation in registry-clean registry-lockfile; do
+    for variation in $(registry_variations "$fixture"); do
         if benchmark_file=$(resolve_result_path "$fixture" "$variation" "benchmarks.json"); then
             print_summary "$benchmark_file" "$fixture" "$variation"
             cp "$benchmark_file" "results/$DATE/$fixture-$variation.json"
@@ -149,6 +169,12 @@ for fixture in next astro svelte vue large babylon; do
         fi
     done
 done
+
+# Where each region's registry jobs ran (registry/runner-info.sh). Absent when
+# no job recorded it, as on every date before regions.
+# Dated only: latest/ is merged across runs, so a copy there could outlive the
+# regions it describes.
+node ./scripts/collect-regions.js ./results "results/$DATE/regions.json"
 
 # Process run results
 if run_file=$(resolve_result_path "run" "run" "benchmarks.json"); then

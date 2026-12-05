@@ -2,7 +2,15 @@ import Link from "next/link";
 import { Heading } from "@/components/heading";
 import { InlineCode, Marked } from "@/components/inline-code";
 import type { SectionScenarios } from "@/lib/page-tree";
-import { METHOD, READING, RESOURCES, RUNNER, RUNNER_NOTE, TRADEMARK } from "@/lib/metadata";
+import {
+  METHOD,
+  READING,
+  REGIONS_NOTE,
+  RESOURCES,
+  RUNNER,
+  RUNNER_NOTE,
+  TRADEMARK,
+} from "@/lib/metadata";
 import { DESCRIPTIONS, scenarioPath, stateParts } from "@/lib/scenarios";
 import { SECTION_DEFS, SECTIONS } from "@/lib/sections";
 
@@ -27,6 +35,7 @@ export const Environment = () => (
       ))}
     </dl>
     <p className="text-sm text-muted-foreground">{RUNNER_NOTE}</p>
+    <p className="text-sm text-muted-foreground">{REGIONS_NOTE}</p>
   </>
 );
 

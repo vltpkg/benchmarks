@@ -8,6 +8,11 @@ import { type Fixture, FIXTURES, type Variation } from "@benchmarks/types";
 
 export const CHART_DATA_FILE = "chart-data.json";
 export const VERSIONS_FILE = "versions.json";
+/**
+ * Where each region's registry jobs ran, per date. Its name has no `-`, so
+ * {@link parseDataFile} never mistakes it for a fixture's file.
+ */
+export const REGIONS_FILE = "regions.json";
 export const LATEST_DIR = "latest";
 
 /** Names this package publishes at the root of the served tree. */
