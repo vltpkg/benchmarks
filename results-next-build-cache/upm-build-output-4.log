@@ -15,11 +15,11 @@
    Collecting build traces ...
 
 Route (app)                              Size     First Load JS
-┌ ○ /                                    5.47 kB         105 kB
+┌ ○ /                                    5.45 kB         105 kB
 └ ○ /_not-found                          897 B           101 kB
 + First Load JS shared by all            99.9 kB
-  ├ chunks/0172b955-a6ff39c9853af897.js  52.5 kB
-  ├ chunks/723-44bc15ba97827a72.js       45.5 kB
+  ├ chunks/203-757809b5cd7cfac1.js       45.6 kB
+  ├ chunks/9d6162d2-470e10657a3538f8.js  52.5 kB
   └ other shared chunks (total)          1.88 kB
 
 
