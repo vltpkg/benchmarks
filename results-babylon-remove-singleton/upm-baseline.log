@@ -1,4 +1,4 @@
 upm: workspace babylonjs-gltf2interface@8.49.6 does not satisfy ^6.42.0 from @tools/dev-host@link:packages/tools/devHost; using the registry
-upm: workspace babylonjs-gltf2interface@8.49.6 does not satisfy ^6.42.0 from @tools/dev-host@link:packages/tools/devHost; using the registry
+upm: Tarball https://registry.npmjs.org/re-resizable/-/re-resizable-6.11.3.tgz returned 404 (E404)
 upm: workspace babylonjs-gltf2interface@8.49.6 does not satisfy ^6.42.0 from @tools/dev-host@link:packages/tools/devHost; using the registry
 upm: workspace babylonjs-gltf2interface@8.49.6 does not satisfy ^6.42.0 from @tools/dev-host@link:packages/tools/devHost; using the registry
