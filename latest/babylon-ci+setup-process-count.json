@@ -2,6 +2,9 @@
   "npm": {
     "count": 2
   },
+  "yarn": {
+    "count": 2
+  },
   "berry": {
     "count": 3
   },
