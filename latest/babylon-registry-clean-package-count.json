@@ -6,9 +6,7 @@
     "count": 1875
   },
   "aws": {
-    "count": 1875,
-    "minCount": 1874,
-    "maxCount": 1875
+    "count": 1875
   },
   "cloudsmith": {
     "count": 1878
