@@ -1,7 +1,7 @@
 ➤ · Yarn 6.0.0-rc.20
 ➤ ┌ Project validation
 ➤ │ @dev/shared-ui-components: Resolutions field will be ignored
-➤ └ Completed in 0ms
+➤ └ Completed in 84ms
 ➤ ┌ Validating peer dependencies
 ➤ │ @babylonjs/inspector-legacy@workspace:@babylonjs/inspector-legacy doesn't provide @types/react (pa0f1f9), requested by @babylonjs/gui-editor.
 ➤ │ @babylonjs/inspector-legacy@workspace:@babylonjs/inspector-legacy doesn't provide @types/react-dom (p1c834a), requested by @babylonjs/gui-editor.
