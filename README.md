@@ -52,12 +52,13 @@ The benchmarks measure:
 
 ### Project Types (fixtures)
 
-Seven, each with [its own page](docs/FIXTURES/README.md):
+Eight, each with [its own page](docs/FIXTURES/README.md):
 
 - [Next.js](docs/FIXTURES/NEXT.md) — the default fixture; the only one with `build` variations
 - [Astro](docs/FIXTURES/ASTRO.md) — smallest install, one declared dependency
 - [Svelte](docs/FIXTURES/SVELTE.md) — entirely devDependencies
-- [Vue](docs/FIXTURES/VUE.md) — heaviest framework starter
+- [Vue](docs/FIXTURES/VUE.md) — most declared dependencies of the framework starters
+- [Nuxt](docs/FIXTURES/NUXT.md) — three declared dependencies, about as many packages as Vue
 - [Large](docs/FIXTURES/LARGE.md) — 109 direct dependencies, no application
 - [Babylon.js](docs/FIXTURES/BABYLON.md) — monorepo, 86 workspace packages
 - [Run](docs/FIXTURES/RUN.md) — script execution only, no dependencies
@@ -86,7 +87,7 @@ We do a best-effort job to configure each tool to behave as similar as possible 
 
 ## Testing Package Installation
 
-The installation tests we run today mimic a matrix of different variations (cold cache, warm cache, cold cache with lockfile, etc) for a variety of test fixtures (ie. we install the packages of a `next`, `vue`, `svelte` & `astro` starter project). The `add-singleton`, `remove-singleton`, `add-overlap` and `remove-overlap` variations instead time adding/removing one dependency in an already-installed project — see [docs/METHODOLOGY.md](docs/METHODOLOGY.md#add--remove-variations).
+The installation tests we run today mimic a matrix of different variations (cold cache, warm cache, cold cache with lockfile, etc) for a variety of test fixtures (ie. we install the packages of a `next`, `vue`, `svelte`, `astro` & `nuxt` starter project). The `add-singleton`, `remove-singleton`, `add-overlap` and `remove-overlap` variations instead time adding/removing one dependency in an already-installed project — see [docs/METHODOLOGY.md](docs/METHODOLOGY.md#add--remove-variations).
 
 #### Supported Tools
 

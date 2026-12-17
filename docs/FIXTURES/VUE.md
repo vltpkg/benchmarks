@@ -11,9 +11,10 @@ toolchain selected.
 
 ## What it exercises
 
-The heaviest of the four framework starters, and the most realistic picture of a
-modern application's _development_ dependency load: Vite, Vitest, Playwright,
-ESLint and `vue-tsc` on top of the framework itself.
+The framework starter with the most declared dependencies, and the most
+realistic picture of a modern application's _development_ dependency load: Vite,
+Vitest, Playwright, ESLint and `vue-tsc` on top of the framework itself.
+([`nuxt`](NUXT.md) installs about as many packages from three.)
 
 Playwright is the interesting part. It is a large package whose install commonly
 triggers post-install work, so this fixture stresses lifecycle handling and

@@ -17,13 +17,14 @@
 // ---------------------------------------------------------------------------
 
 /** Benchmark fixtures. Matches `suite/bench list`. */
-export type Fixture = "astro" | "babylon" | "large" | "next" | "run" | "svelte" | "vue";
+export type Fixture = "astro" | "babylon" | "large" | "next" | "nuxt" | "run" | "svelte" | "vue";
 
 export const FIXTURES = [
   "astro",
   "babylon",
   "large",
   "next",
+  "nuxt",
   "run",
   "svelte",
   "vue",

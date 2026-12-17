@@ -10,8 +10,17 @@ import {
 } from "../src/index.ts";
 
 describe("enumerations", () => {
-  it("lists the seven fixtures the suite exposes", () => {
-    expect([...FIXTURES]).toEqual(["astro", "babylon", "large", "next", "run", "svelte", "vue"]);
+  it("lists the eight fixtures the suite exposes", () => {
+    expect([...FIXTURES]).toEqual([
+      "astro",
+      "babylon",
+      "large",
+      "next",
+      "nuxt",
+      "run",
+      "svelte",
+      "vue",
+    ]);
   });
 
   it("lists the nineteen variations, five of which contain a plus", () => {

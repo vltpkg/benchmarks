@@ -36,6 +36,13 @@ source "$1/variations/common.sh"
 #            vite/rollup (peer rollup also present)
 #   svelte   @rollup/plugin-replace@6.0.3 closure 7, 4 present: magic-string,
 #            picomatch, rollup (peer) via vite; @rollup/pluginutils is new
+#   nuxt     @rollup/plugin-data-uri@1.1.0 closure 5, 4 present:
+#            @rollup/pluginutils, estree-walker, picomatch, @types/estree via
+#            nitropack's rollup plugins (peer rollup also present); only the
+#            plugin is new. Not plugin-replace: nitropack depends on it, so on
+#            nuxt it is already in the graph. Not a plugin that needs
+#            magic-string@0.30 either (plugin-strip): nuxt hoists 1.x, so the
+#            hoisting linkers would add a nested copy and the others would not.
 #   large    react-redux@9.2.0            react (peer), redux (optional peer)
 #            and use-sync-external-store already present; only
 #            @types/use-sync-external-store is new
@@ -56,6 +63,10 @@ case "$BENCH_FIXTURE" in
   astro|svelte|vue)
     BENCH_AR_OVERLAP_NAME="@rollup/plugin-replace"
     BENCH_AR_OVERLAP_SPEC="@rollup/plugin-replace@6.0.3"
+    ;;
+  nuxt)
+    BENCH_AR_OVERLAP_NAME="@rollup/plugin-data-uri"
+    BENCH_AR_OVERLAP_SPEC="@rollup/plugin-data-uri@1.1.0"
     ;;
   large)
     BENCH_AR_OVERLAP_NAME="react-redux"

@@ -110,7 +110,7 @@ function readResults(file) {
 
 // Generate chart data for Recharts
 function generateChartData(option = {}) {
-  const fixtures = ["next", "astro", "svelte", "vue", "large", "babylon", "run"];
+  const fixtures = ["next", "astro", "svelte", "vue", "nuxt", "large", "babylon", "run"];
   const variations = [
     "cache",
     "cache+lockfile",
@@ -271,7 +271,7 @@ function generateChartData(option = {}) {
 
 // Generate chart data for registry benchmarks
 function generateRegistryChartData(option = {}) {
-  const fixtures = ["next", "astro", "svelte", "vue", "large", "babylon"];
+  const fixtures = ["next", "astro", "svelte", "vue", "nuxt", "large", "babylon"];
   const variations = ["registry-clean", "registry-lockfile"];
   const registries = Object.keys(REGISTRY_COLORS);
   const result = {};

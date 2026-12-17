@@ -27,9 +27,9 @@ All install variations, plus the two it is the only fixture scheduled for
 - **`build-cache`** — the same build with a warm Next build cache.
 
 On 10 dates between 2026-05-09 and 2026-08-03 the suite ran `build` and
-`build-cache` for all six install fixtures, so `astro-build.json` and its
-siblings exist in the published archive. Read the pairs for a date from that
-date's manifest rather than from this page.
+`build-cache` for all six install fixtures it had then, so `astro-build.json`
+and its siblings exist in the published archive. Read the pairs for a date from
+that date's manifest rather than from this page.
 
 Because `build` and `build-cache` measure a script rather than an install, they
 publish **neither** a package-count nor a process-count file. That is the

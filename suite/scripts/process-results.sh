@@ -101,7 +101,7 @@ print_process_count() {
 echo "Processing results..."
 
 # Process variations results
-for fixture in next astro svelte vue large babylon; do
+for fixture in next astro svelte vue nuxt large babylon; do
     for variation in cache cache+lockfile cache+lockfile+node_modules cache+node_modules ci ci+setup clean lockfile lockfile+node_modules node_modules add-singleton remove-singleton add-overlap remove-overlap build build-cache run; do
         if benchmark_file=$(resolve_result_path "$fixture" "$variation" "benchmarks.json"); then
             print_summary "$benchmark_file" "$fixture" "$variation"
@@ -130,7 +130,7 @@ for fixture in next astro svelte vue large babylon; do
 done
 
 # Process registry variation results
-for fixture in next astro svelte vue large babylon; do
+for fixture in next astro svelte vue nuxt large babylon; do
     for variation in registry-clean registry-lockfile; do
         if benchmark_file=$(resolve_result_path "$fixture" "$variation" "benchmarks.json"); then
             print_summary "$benchmark_file" "$fixture" "$variation"
