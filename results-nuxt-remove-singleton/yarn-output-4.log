@@ -1,0 +1,4 @@
+warning bare-fs@4.10.0: The engine "bare" appears to be invalid.
+warning bare-buffer@3.7.4: The engine "bare" appears to be invalid.
+warning " > nuxt@4.7.1" has unmet peer dependency "rolldown@^1.1.5".
+warning "nuxt > @nuxt/vite-server@4.7.1" has unmet peer dependency "vite@^8.4.0".

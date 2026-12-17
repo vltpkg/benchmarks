@@ -1,7 +1,7 @@
 {
   "name": "latest",
   "isLatest": true,
-  "fileCount": 280,
+  "fileCount": 326,
   "benchmarks": {
     "astro": [
       "add-overlap",
@@ -62,6 +62,24 @@
       "add-singleton",
       "build",
       "build-cache",
+      "cache",
+      "cache+lockfile",
+      "cache+lockfile+node_modules",
+      "cache+node_modules",
+      "ci",
+      "ci+setup",
+      "clean",
+      "lockfile",
+      "lockfile+node_modules",
+      "node_modules",
+      "registry-clean",
+      "registry-lockfile",
+      "remove-overlap",
+      "remove-singleton"
+    ],
+    "nuxt": [
+      "add-overlap",
+      "add-singleton",
       "cache",
       "cache+lockfile",
       "cache+lockfile+node_modules",
@@ -190,6 +208,24 @@
       "remove-overlap",
       "remove-singleton"
     ],
+    "nuxt": [
+      "add-overlap",
+      "add-singleton",
+      "cache",
+      "cache+lockfile",
+      "cache+lockfile+node_modules",
+      "cache+node_modules",
+      "ci",
+      "ci+setup",
+      "clean",
+      "lockfile",
+      "lockfile+node_modules",
+      "node_modules",
+      "registry-clean",
+      "registry-lockfile",
+      "remove-overlap",
+      "remove-singleton"
+    ],
     "svelte": [
       "add-overlap",
       "add-singleton",
@@ -277,6 +313,22 @@
       "remove-singleton"
     ],
     "next": [
+      "add-overlap",
+      "add-singleton",
+      "cache",
+      "cache+lockfile",
+      "cache+lockfile+node_modules",
+      "cache+node_modules",
+      "ci",
+      "ci+setup",
+      "clean",
+      "lockfile",
+      "lockfile+node_modules",
+      "node_modules",
+      "remove-overlap",
+      "remove-singleton"
+    ],
+    "nuxt": [
       "add-overlap",
       "add-singleton",
       "cache",

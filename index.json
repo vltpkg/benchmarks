@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-17T11:27:37.286Z",
+  "generatedAt": "2026-12-17T22:55:05.743Z",
   "latest": "2026-12-17",
   "hasLatestDir": true,
   "dates": [
@@ -438,6 +438,7 @@
     "babylon",
     "large",
     "next",
+    "nuxt",
     "run",
     "svelte",
     "vue"
