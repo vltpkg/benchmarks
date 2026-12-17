@@ -225,18 +225,41 @@ clean_aube_cache() {
   safe_remove "$HOME/.aube-store"
 }
 
+# Every lockfile one of the benchmarked tools reads, not only the one each
+# writes: the tools read each other's. npm reads yarn.lock; vlt seeds a first
+# install from package-lock.json (vltpkg/vltpkg#2337, after vlt 1.10.0); bun
+# migrates npm-shrinkwrap.json, package-lock.json, yarn.lock and
+# pnpm-lock.yaml; deno seeds deno.lock from package-lock.json, pnpm-lock.yaml,
+# yarn.lock or bun.lock; upm installs from package-lock.json, pnpm-lock.yaml
+# or bun.lock, and aube from those, npm-shrinkwrap.json or yarn.lock. So every
+# start without a lockfile removes all of them, whichever tool runs next: the
+# clean, cache, node_modules, cache+node_modules and registry-clean
+# variations, and the install that writes a tool's lockfile in the lockfile,
+# ci, ci+setup, registry-lockfile and add/remove variations. A lockfile left
+# by another tool would otherwise turn that run into a lockfile install.
+# The lockfiles a tool keeps inside node_modules (npm's .package-lock.json,
+# vlt's .vlt-lock.json, pnpm's .pnpm/lock.yaml, ...) describe what is
+# installed there and go with node_modules (clean_node_modules).
+BENCH_LOCKFILES=(
+  package-lock.json
+  npm-shrinkwrap.json
+  yarn.lock
+  pnpm-lock.yaml
+  vlt-lock.json
+  bun.lock
+  bun.lockb
+  deno.lock
+  aube-lock.yaml
+  upm.lock
+)
+
 # Function to clean lockfiles for all package managers
 clean_lockfiles() {
   echo "Cleaning lockfiles..."
-  safe_remove "package-lock.json"
-  safe_remove "yarn.lock"
-  safe_remove "pnpm-lock.yaml"
-  safe_remove "vlt-lock.json"
-  safe_remove "bun.lockb"
-  safe_remove "bun.lock"
-  safe_remove "deno.lock"
-  safe_remove "aube-lock.yaml"
-  safe_remove "upm.lock"
+  local lockfile
+  for lockfile in "${BENCH_LOCKFILES[@]}"; do
+    safe_remove "$lockfile"
+  done
 }
 
 # Function to clean package manager field from package.json
