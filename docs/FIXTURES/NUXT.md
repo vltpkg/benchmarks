@@ -55,7 +55,7 @@ install-time script.
 
 All install variations. No `build`, `build-cache` or `run`.
 
-`add-overlap` and `remove-overlap` use `@rollup/plugin-data-uri@1.1.0` here, not
+`add-overlap` and `remove-overlap` use `@rollup/plugin-wasm@6.2.2` here, not
 the `@rollup/plugin-replace` the other Vite-based starters use: nitropack
 depends on `@rollup/plugin-replace`, so on `nuxt` it is already in the graph.
 See [`../METHODOLOGY.md`](../METHODOLOGY.md#add--remove-variations).

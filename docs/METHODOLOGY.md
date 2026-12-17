@@ -258,19 +258,21 @@ to; whether it is cached doesn't matter there.
 
 **Packages** (versions pinned):
 
-| Fixture        | singleton           | overlap                         | already in graph                                     |
-| -------------- | ------------------- | ------------------------------- | ---------------------------------------------------- |
-| all            | `@vltpkg/xdg@1.8.0` | —                               | zero dependencies of any kind                        |
-| `next`         |                     | `log-symbols@4.1.0`             | 6 of 8 (chalk@4 and its deps)                        |
-| `astro`, `vue` |                     | `@rollup/plugin-replace@6.0.3`  | 6 of 7 (pluginutils, magic-string, …, peer rollup)   |
-| `svelte`       |                     | `@rollup/plugin-replace@6.0.3`  | 4 of 7 (magic-string, picomatch, peer rollup)        |
-| `nuxt`         |                     | `@rollup/plugin-data-uri@1.1.0` | 4 of 5 (pluginutils, estree-walker, …, peer rollup)  |
-| `large`        |                     | `react-redux@9.2.0`             | react, redux, use-sync-external-store                |
-| `babylon`      |                     | `del@9.0.1`                     | 18 of 28, several at other majors (nested placement) |
+| Fixture        | singleton           | overlap                        | already in graph                                     |
+| -------------- | ------------------- | ------------------------------ | ---------------------------------------------------- |
+| all            | `@vltpkg/xdg@1.8.0` | —                              | zero dependencies of any kind                        |
+| `next`         |                     | `log-symbols@4.1.0`            | 6 of 8 (chalk@4 and its deps)                        |
+| `astro`, `vue` |                     | `@rollup/plugin-replace@6.0.3` | 6 of 7 (pluginutils, magic-string, …, peer rollup)   |
+| `svelte`       |                     | `@rollup/plugin-replace@6.0.3` | 4 of 7 (magic-string, picomatch, peer rollup)        |
+| `nuxt`         |                     | `@rollup/plugin-wasm@6.2.2`    | 4 of 5 (pluginutils, estree-walker, …, peer rollup)  |
+| `large`        |                     | `react-redux@9.2.0`            | react, redux, use-sync-external-store                |
+| `babylon`      |                     | `del@9.0.1`                    | 18 of 28, several at other majors (nested placement) |
 
 None of the packages is itself in its fixture's graph, which is why `nuxt` has
-its own: nitropack depends on `@rollup/plugin-replace`. Package counts are taken
-after the add/remove, so `add-*` is baseline + new packages.
+its own: nitropack depends on `@rollup/plugin-replace`. Each also has more than
+1,000 weekly downloads, because aube refuses to add a package below that
+(`ERR_AUBE_LOW_DOWNLOAD_PACKAGE`). Package counts are taken after the
+add/remove, so `add-*` is baseline + new packages.
 
 ## Registry variations
 
