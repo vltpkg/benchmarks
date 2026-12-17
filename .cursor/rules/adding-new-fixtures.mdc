@@ -88,6 +88,11 @@ actions:
       already be in the fixture's graph, and most of its dependencies should
       be: check against an npm lockfile of the fixture before reusing another
       fixture's pick (`@rollup/plugin-replace` is already in `nuxt`'s graph).
+      It also needs 1,000+ weekly downloads, or aube refuses the add with
+      `ERR_AUBE_LOW_DOWNLOAD_PACKAGE`, and a pinned version old enough to clear
+      any tool's release-age gate. aube's checks call `api.npmjs.org` and
+      `api.osv.dev` and let the add through when they can't reach them, so a
+      machine without that access passes a package CI will fail.
       Add the row to the table in `docs/METHODOLOGY.md#add--remove-variations`.
 
       ### 3. Published types
