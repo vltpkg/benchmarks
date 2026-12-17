@@ -55,6 +55,7 @@ const FIXTURE_NAMES: { readonly [fixture: string]: string } = {
   babylon: "Babylon.js",
   large: "Large",
   next: "Next.js",
+  nuxt: "Nuxt",
   run: "Run",
   svelte: "Svelte",
   vue: "Vue",

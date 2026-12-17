@@ -10,7 +10,7 @@ See [`FIXTURES/`](FIXTURES/README.md) for one page per fixture.
 One measurement is a **(fixture, variation, tool)** triple, timed by
 [hyperfine](https://github.com/sharkdp/hyperfine).
 
-- A **fixture** is a real project whose dependencies get installed — seven of
+- A **fixture** is a real project whose dependencies get installed — eight of
   them, from a one-dependency Astro starter to the 86-package Babylon.js
   monorepo. See [`FIXTURES/`](FIXTURES/README.md).
 - A **variation** is the starting state and the command: cold cache, warm
@@ -25,10 +25,10 @@ of every result and why some series are marked "did not finish".
 
 Defaults, from `.github/workflows/benchmark.yaml`:
 
-| Trigger                               | warmup | runs | fixtures                 |
-| ------------------------------------- | ------ | ---- | ------------------------ |
-| scheduled / dispatch / push to `main` | 2      | 5    | all six install fixtures |
-| push to a non-`main` branch           | 1      | 1    | `next astro vue svelte`  |
+| Trigger                               | warmup | runs | fixtures                     |
+| ------------------------------------- | ------ | ---- | ---------------------------- |
+| scheduled / dispatch / push to `main` | 2      | 5    | all seven install fixtures   |
+| push to a non-`main` branch           | 1      | 1    | `next astro vue svelte nuxt` |
 
 Only the first row publishes. Between runs the suite resets state with
 `suite/scripts/clean-helpers.sh`, via hyperfine's `--prepare`, `--conclude` and
@@ -219,9 +219,9 @@ filename in the published data**, and several contain `+`, which must be
 percent-encoded in a URL path segment.
 
 `build` and `build-cache` are scheduled for `next` alone, but on 10 dates
-between 2026-05-09 and 2026-08-03 they ran for all six install fixtures, so
-`astro-build.json` and its siblings exist in the archive. `run-run` is the only
-`*-run.json` pair anywhere.
+between 2026-05-09 and 2026-08-03 they ran for all six install fixtures the
+suite had then, so `astro-build.json` and its siblings exist in the archive.
+`run-run` is the only `*-run.json` pair anywhere.
 
 The published data can also hold variations the suite does not run, and the two
 drift: `ci+setup` was published from 2026-09-30, before this workspace's suite
@@ -258,16 +258,18 @@ to; whether it is cached doesn't matter there.
 
 **Packages** (versions pinned):
 
-| Fixture        | singleton           | overlap                        | already in graph                                     |
-| -------------- | ------------------- | ------------------------------ | ---------------------------------------------------- |
-| all            | `@vltpkg/xdg@1.8.0` | —                              | zero dependencies of any kind                        |
-| `next`         |                     | `log-symbols@4.1.0`            | 6 of 8 (chalk@4 and its deps)                        |
-| `astro`, `vue` |                     | `@rollup/plugin-replace@6.0.3` | 6 of 7 (pluginutils, magic-string, …, peer rollup)   |
-| `svelte`       |                     | `@rollup/plugin-replace@6.0.3` | 4 of 7 (magic-string, picomatch, peer rollup)        |
-| `large`        |                     | `react-redux@9.2.0`            | react, redux, use-sync-external-store                |
-| `babylon`      |                     | `del@9.0.1`                    | 18 of 28, several at other majors (nested placement) |
+| Fixture        | singleton           | overlap                         | already in graph                                     |
+| -------------- | ------------------- | ------------------------------- | ---------------------------------------------------- |
+| all            | `@vltpkg/xdg@1.8.0` | —                               | zero dependencies of any kind                        |
+| `next`         |                     | `log-symbols@4.1.0`             | 6 of 8 (chalk@4 and its deps)                        |
+| `astro`, `vue` |                     | `@rollup/plugin-replace@6.0.3`  | 6 of 7 (pluginutils, magic-string, …, peer rollup)   |
+| `svelte`       |                     | `@rollup/plugin-replace@6.0.3`  | 4 of 7 (magic-string, picomatch, peer rollup)        |
+| `nuxt`         |                     | `@rollup/plugin-data-uri@1.1.0` | 4 of 5 (pluginutils, estree-walker, …, peer rollup)  |
+| `large`        |                     | `react-redux@9.2.0`             | react, redux, use-sync-external-store                |
+| `babylon`      |                     | `del@9.0.1`                     | 18 of 28, several at other majors (nested placement) |
 
-None of the packages is itself in its fixture's graph. Package counts are taken
+None of the packages is itself in its fixture's graph, which is why `nuxt` has
+its own: nitropack depends on `@rollup/plugin-replace`. Package counts are taken
 after the add/remove, so `add-*` is baseline + new packages.
 
 ## Registry variations

@@ -64,6 +64,14 @@ actions:
       `{fixture}-{variation}.json`, and the parser splits on the FIRST `-`, so
       the name must not contain a hyphen. Use kebab-case otherwise.
 
+      **No install-time scripts in the fixture's own `package.json`**
+      (`preinstall`, `install`, `postinstall`, `prepare`). The suite's flags
+      disable dependencies' scripts for every tool, but vlt and Yarn 4 still
+      run the project's own, and the other tools do not, so those two would be
+      timed doing extra work. A starter that ships one (Nuxt's
+      `"postinstall": "nuxt prepare"`) loses it here; say so on the fixture's
+      page. `docs/FIXTURES/NUXT.md` is the worked example.
+
       ### 2. Suite enumerations — TWO occurrences in each file
 
       | File | Occurrences |
@@ -73,6 +81,14 @@ actions:
 
       Updating only the first occurrence yields a partial integration that
       still exits 0.
+
+      Then the overlap package: `suite/scripts/variations/add-remove.sh` has a
+      `case "$BENCH_FIXTURE"` with one entry per fixture, and a fixture with no
+      entry exits 1 on `add-overlap` and `remove-overlap`. The package must NOT
+      already be in the fixture's graph, and most of its dependencies should
+      be: check against an npm lockfile of the fixture before reusing another
+      fixture's pick (`@rollup/plugin-replace` is already in `nuxt`'s graph).
+      Add the row to the table in `docs/METHODOLOGY.md#add--remove-variations`.
 
       ### 3. Published types
 
@@ -85,30 +101,35 @@ actions:
       | Line (approx.) | What |
       | --- | --- |
       | 8 | the `fixtures` input default |
-      | 98 | the literal the partial-run gate string-compares against |
-      | 119 | the matrix `fixture` list |
+      | 107 | the literal the partial-run gate string-compares against |
+      | 128 | the matrix `fixture` list |
 
-      Line 98 is the trap. The workflow decides a dispatch is a "partial run" —
+      Line 107 is the trap. The workflow decides a dispatch is a "partial run" —
       and therefore must not deploy — by comparing the input against the
       default list as a string. Change the default without changing that
       literal and every dispatch is classified partial, so results silently
       stop publishing while every job stays green.
 
       Decide separately whether the fixture joins the reduced set that runs on
-      pushes to non-`main` branches. `large` and `babylon` are excluded there
-      because they are slow.
+      pushes to non-`main` branches (the first list on line 128). `large` and
+      `babylon` are excluded there because they are slow.
 
       ### 5. Documentation
 
       - `docs/FIXTURES/<NAME>.md`, following the existing pages
-      - a row in `docs/FIXTURES/README.md`
+      - a row in `docs/FIXTURES/README.md`, and its fixture counts
       - the fixture list in the root `README.md`
+      - the fixture count and the defaults table in `docs/METHODOLOGY.md`
 
       ### 6. What you do NOT need to touch
 
       `apps/www` discovers fixtures from the generated manifest at runtime, so
       the frontend needs no per-fixture change. `apps/data` validates fixture
       names against `FIXTURES`, so step 3 covers it.
+
+      Optional: a display name in `FIXTURE_NAMES` (`apps/www/src/lib/tools.ts`)
+      and a mark in `FIXTURE_ICONS` (`apps/www/src/components/tool-name.tsx`).
+      Without them the site shows the key as published, with no mark.
 
       Older versions of this rule listed files under `app/src/` — those
       instructions are obsolete. That app is parked at `tmp/app/`.
@@ -140,19 +161,21 @@ examples:
       suite/fixtures/remix/vlt.json          <- without this, wrong numbers
       suite/scripts/generate-chart.js        <- 2 arrays
       suite/scripts/process-results.sh       <- 2 loops
+      suite/scripts/variations/add-remove.sh <- overlap package
       packages/types/src/index.ts            <- Fixture union + FIXTURES
-      .github/workflows/benchmark.yaml       <- lines 8, 98, 119
+      .github/workflows/benchmark.yaml       <- lines 8, 107, 128
       docs/FIXTURES/REMIX.md + README rows
     output: "Complete fixture integration"
 
 metadata:
   priority: high
-  version: 2.0
-  last_updated: "2026-09-30"
+  version: 2.1
+  last_updated: "2026-12-17"
   related_files:
     - "docs/FIXTURES/ADDING-A-FIXTURE.md"
     - "suite/scripts/generate-chart.js"
     - "suite/scripts/process-results.sh"
+    - "suite/scripts/variations/add-remove.sh"
     - "packages/types/src/index.ts"
     - ".github/workflows/benchmark.yaml"
     - "README.md"
