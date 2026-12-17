@@ -36,6 +36,20 @@ Only the first row publishes. Between runs the suite resets state with
 counts are taken from a real installed tree rather than inferred from a
 lockfile.
 
+A start without a lockfile (`clean`, `cache`, `node_modules`,
+`cache+node_modules` and `registry-clean`, and the untimed install that writes
+a tool's lockfile in the lockfile, `ci`, `ci+setup`, `registry-lockfile` and
+add/remove variations) removes every lockfile any of the tools reads, not only
+the next tool's own, because the tools read each other's: npm reads
+`yarn.lock`, vlt seeds a first install from `package-lock.json` from the
+release after 1.10.0
+([vltpkg/vltpkg#2337](https://github.com/vltpkg/vltpkg/pull/2337)), and bun,
+deno, upm and aube import npm, pnpm, Yarn or bun lockfiles (`clean_lockfiles`
+in `suite/scripts/clean-helpers.sh`). The lockfiles a tool keeps inside
+`node_modules` (npm's `.package-lock.json`, vlt's `.vlt-lock.json`, pnpm's
+`.pnpm/lock.yaml` and so on) describe what is installed there, so they stay
+with `node_modules` in the `node_modules` variations.
+
 Each tool is measured in its **default configuration**, the experience a user
 gets out of the box. For vlt that is its own registry: every fixture's
 `vlt.json` points vlt at `https://registry.vlt.io/vlt-benchmarks/npm/`, and the
