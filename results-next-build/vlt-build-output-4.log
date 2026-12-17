@@ -20,10 +20,10 @@ You can learn more, including how to opt-out if you'd not like to participate in
 
 [4mRoute (app)[24m                              [4mSize[24m     [4mFirst Load JS[24m
 ┌ ○ /                                    5.46 kB         [37m[1m105 kB[22m[39m
-└ ○ /_not-found                          896 B           [37m[1m101 kB[22m[39m
+└ ○ /_not-found                          894 B           [37m[1m101 kB[22m[39m
 + First Load JS shared by all            [37m[1m99.9 kB[22m[39m
-  ├ chunks/291-813be2c8152c6291.js       45.6 kB
-  ├ chunks/36e0d215-9d2148d8138e655e.js  52.5 kB
+  ├ chunks/2e57c840-9562354650132a6b.js  52.5 kB
+  ├ chunks/87-49ed356f824a7521.js        45.5 kB
   └ other shared chunks (total)          1.88 kB
 
 
