@@ -2,7 +2,7 @@
 cwd:
 /home/runner/work/benchmarks/benchmarks/suite/fixtures/next
 package.json:
--rw-r--r-- 1 runner runner 564 Dec 17 21:46 package.json
+-rw-r--r-- 1 runner runner 564 Dec 17 23:43 package.json
 yarn path:
 /home/runner/.yarn/switch/bin/yarn
 yarn version:
@@ -17,7 +17,7 @@ yarn@6.0.0-rc.20
 cwd:
 /home/runner/work/benchmarks/benchmarks/suite/fixtures/next
 package.json:
--rw-r--r-- 1 runner runner 564 Dec 17 21:52 package.json
+-rw-r--r-- 1 runner runner 564 Dec 17 23:48 package.json
 yarn path:
 /home/runner/.yarn/switch/bin/yarn
 yarn version:
