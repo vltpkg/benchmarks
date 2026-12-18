@@ -21,11 +21,11 @@ https://nextjs.org/telemetry
    Collecting build traces ...
 
 Route (app)                              Size     First Load JS
-┌ ○ /                                    5.46 kB         105 kB
-└ ○ /_not-found                          896 B           101 kB
+┌ ○ /                                    5.47 kB         105 kB
+└ ○ /_not-found                          898 B           101 kB
 + First Load JS shared by all            99.9 kB
-  ├ chunks/36ce6976-3607af7c274540fd.js  52.5 kB
-  ├ chunks/647-69165c9048bbf09b.js       45.6 kB
+  ├ chunks/79ba23a4-5216ef28b0ef6327.js  52.5 kB
+  ├ chunks/979-b464020972d4c246.js       45.6 kB
   └ other shared chunks (total)          1.88 kB
 
 
