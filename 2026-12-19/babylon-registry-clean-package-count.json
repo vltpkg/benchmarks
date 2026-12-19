@@ -1,0 +1,20 @@
+{
+  "npm": {
+    "count": 1875
+  },
+  "vlt": {
+    "count": 1875
+  },
+  "aws": {
+    "count": 1875
+  },
+  "cloudsmith": {
+    "count": 1878
+  },
+  "github": {
+    "count": 1875
+  },
+  "jfrog": {
+    "count": 1875
+  }
+}
