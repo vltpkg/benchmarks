@@ -1,0 +1,32 @@
+{
+  "npm": {
+    "count": 61
+  },
+  "yarn": {
+    "count": 62
+  },
+  "berry": {
+    "count": 62
+  },
+  "zpm": {
+    "count": 63
+  },
+  "pnpm": {
+    "count": 62
+  },
+  "vlt": {
+    "count": 61
+  },
+  "bun": {
+    "count": 61
+  },
+  "deno": {
+    "count": 63
+  },
+  "aube": {
+    "count": 62
+  },
+  "upm": {
+    "count": 62
+  }
+}

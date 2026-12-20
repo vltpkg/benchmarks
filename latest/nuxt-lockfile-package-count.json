@@ -6,13 +6,13 @@
     "count": 469
   },
   "berry": {
-    "count": 466
+    "count": 465
   },
   "zpm": {
-    "count": 554
+    "count": 553
   },
   "pnpm": {
-    "count": 460
+    "count": 459
   },
   "vlt": {
     "count": 453
@@ -21,14 +21,14 @@
     "count": 517
   },
   "deno": {
-    "count": 460,
-    "minCount": 459,
-    "maxCount": 463
+    "count": 459,
+    "minCount": 458,
+    "maxCount": 462
   },
   "aube": {
-    "count": 461
+    "count": 460
   },
   "upm": {
-    "count": 451
+    "count": 450
   }
 }

@@ -13,29 +13,29 @@ warning jest-environment-jsdom > jsdom > html-encoding-sniffer > whatwg-encoding
 warning jest-junit > uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
 warning rimraf > glob@11.1.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 warning canvas > prebuild-install@7.1.3: No longer maintained. Please contact the author of the relevant native addon; alternatives are available.
-warning workspace-aggregator-eb0b3964-0ace-41fa-9332-d8b8919c0f82 > eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
-warning workspace-aggregator-eb0b3964-0ace-41fa-9332-d8b8919c0f82 > glob@12.0.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
-warning workspace-aggregator-eb0b3964-0ace-41fa-9332-d8b8919c0f82 > @dev/inspector-legacy > @fortawesome/react-fontawesome@0.2.6: v0.2.x is no longer supported. Unless you are still using FontAwesome 5, please update to v3.1.1 or greater.
-warning workspace-aggregator-eb0b3964-0ace-41fa-9332-d8b8919c0f82 > @dev/shared-ui-components > @fortawesome/react-fontawesome@0.2.6: v0.2.x is no longer supported. Unless you are still using FontAwesome 5, please update to v3.1.1 or greater.
-warning workspace-aggregator-eb0b3964-0ace-41fa-9332-d8b8919c0f82 > @tools/smart-filters-debugger > @fortawesome/react-fontawesome@0.2.6: v0.2.x is no longer supported. Unless you are still using FontAwesome 5, please update to v3.1.1 or greater.
-warning workspace-aggregator-eb0b3964-0ace-41fa-9332-d8b8919c0f82 > @tools/smart-filters-editor > @fortawesome/react-fontawesome@0.2.6: v0.2.x is no longer supported. Unless you are still using FontAwesome 5, please update to v3.1.1 or greater.
-warning workspace-aggregator-eb0b3964-0ace-41fa-9332-d8b8919c0f82 > @babylonjs/viewer > @rollup/plugin-commonjs > glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
-warning workspace-aggregator-eb0b3964-0ace-41fa-9332-d8b8919c0f82 > @babylonjs/test-tools > puppeteer@22.15.0: < 24.15.0 is no longer supported
-warning workspace-aggregator-eb0b3964-0ace-41fa-9332-d8b8919c0f82 > @tools/tests > puppeteer@22.15.0: < 24.15.0 is no longer supported
-warning workspace-aggregator-eb0b3964-0ace-41fa-9332-d8b8919c0f82 > @tools/memory-leak-tests > memlab > puppeteer@22.15.0: < 24.15.0 is no longer supported
-warning workspace-aggregator-eb0b3964-0ace-41fa-9332-d8b8919c0f82 > @tools/viewer > nyc > glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
-warning workspace-aggregator-eb0b3964-0ace-41fa-9332-d8b8919c0f82 > @tools/viewer > nyc > rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
-warning workspace-aggregator-eb0b3964-0ace-41fa-9332-d8b8919c0f82 > @tools/viewer > nyc > rimraf > glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
-warning workspace-aggregator-eb0b3964-0ace-41fa-9332-d8b8919c0f82 > @tools/babylon-server > webpack-dev-server > sockjs > uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
-warning workspace-aggregator-eb0b3964-0ace-41fa-9332-d8b8919c0f82 > @tools/tests > @types/jest-image-snapshot > @types/pixelmatch@7.1.0: This is a stub types definition. pixelmatch provides its own type definitions, so you do not need this installed.
-warning workspace-aggregator-eb0b3964-0ace-41fa-9332-d8b8919c0f82 > @tools/memory-leak-tests > memlab > @memlab/api > puppeteer@22.15.0: < 24.15.0 is no longer supported
-warning workspace-aggregator-eb0b3964-0ace-41fa-9332-d8b8919c0f82 > @tools/memory-leak-tests > memlab > @memlab/heap-analysis > puppeteer@22.15.0: < 24.15.0 is no longer supported
-warning workspace-aggregator-eb0b3964-0ace-41fa-9332-d8b8919c0f82 > @tools/viewer > nyc > spawn-wrap > rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
-warning workspace-aggregator-eb0b3964-0ace-41fa-9332-d8b8919c0f82 > @tools/memory-leak-tests > memlab > @memlab/e2e > puppeteer@22.15.0: < 24.15.0 is no longer supported
-warning workspace-aggregator-eb0b3964-0ace-41fa-9332-d8b8919c0f82 > @tools/memory-leak-tests > memlab > @memlab/cli > puppeteer@22.15.0: < 24.15.0 is no longer supported
-warning workspace-aggregator-eb0b3964-0ace-41fa-9332-d8b8919c0f82 > @tools/memory-leak-tests > memlab > @memlab/core > puppeteer@22.15.0: < 24.15.0 is no longer supported
-warning workspace-aggregator-eb0b3964-0ace-41fa-9332-d8b8919c0f82 > @tools/viewer > nyc > istanbul-lib-processinfo > uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
-warning workspace-aggregator-eb0b3964-0ace-41fa-9332-d8b8919c0f82 > @tools/viewer > nyc > istanbul-lib-processinfo > rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
+warning workspace-aggregator-187c0bda-4b4a-467f-8749-ba31016dfd98 > eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+warning workspace-aggregator-187c0bda-4b4a-467f-8749-ba31016dfd98 > glob@12.0.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+warning workspace-aggregator-187c0bda-4b4a-467f-8749-ba31016dfd98 > @dev/inspector-legacy > @fortawesome/react-fontawesome@0.2.6: v0.2.x is no longer supported. Unless you are still using FontAwesome 5, please update to v3.1.1 or greater.
+warning workspace-aggregator-187c0bda-4b4a-467f-8749-ba31016dfd98 > @dev/shared-ui-components > @fortawesome/react-fontawesome@0.2.6: v0.2.x is no longer supported. Unless you are still using FontAwesome 5, please update to v3.1.1 or greater.
+warning workspace-aggregator-187c0bda-4b4a-467f-8749-ba31016dfd98 > @tools/smart-filters-debugger > @fortawesome/react-fontawesome@0.2.6: v0.2.x is no longer supported. Unless you are still using FontAwesome 5, please update to v3.1.1 or greater.
+warning workspace-aggregator-187c0bda-4b4a-467f-8749-ba31016dfd98 > @tools/smart-filters-editor > @fortawesome/react-fontawesome@0.2.6: v0.2.x is no longer supported. Unless you are still using FontAwesome 5, please update to v3.1.1 or greater.
+warning workspace-aggregator-187c0bda-4b4a-467f-8749-ba31016dfd98 > @babylonjs/viewer > @rollup/plugin-commonjs > glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+warning workspace-aggregator-187c0bda-4b4a-467f-8749-ba31016dfd98 > @babylonjs/test-tools > puppeteer@22.15.0: < 24.15.0 is no longer supported
+warning workspace-aggregator-187c0bda-4b4a-467f-8749-ba31016dfd98 > @tools/tests > puppeteer@22.15.0: < 24.15.0 is no longer supported
+warning workspace-aggregator-187c0bda-4b4a-467f-8749-ba31016dfd98 > @tools/memory-leak-tests > memlab > puppeteer@22.15.0: < 24.15.0 is no longer supported
+warning workspace-aggregator-187c0bda-4b4a-467f-8749-ba31016dfd98 > @tools/viewer > nyc > glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+warning workspace-aggregator-187c0bda-4b4a-467f-8749-ba31016dfd98 > @tools/viewer > nyc > rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
+warning workspace-aggregator-187c0bda-4b4a-467f-8749-ba31016dfd98 > @tools/viewer > nyc > rimraf > glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+warning workspace-aggregator-187c0bda-4b4a-467f-8749-ba31016dfd98 > @tools/babylon-server > webpack-dev-server > sockjs > uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+warning workspace-aggregator-187c0bda-4b4a-467f-8749-ba31016dfd98 > @tools/tests > @types/jest-image-snapshot > @types/pixelmatch@7.1.0: This is a stub types definition. pixelmatch provides its own type definitions, so you do not need this installed.
+warning workspace-aggregator-187c0bda-4b4a-467f-8749-ba31016dfd98 > @tools/memory-leak-tests > memlab > @memlab/api > puppeteer@22.15.0: < 24.15.0 is no longer supported
+warning workspace-aggregator-187c0bda-4b4a-467f-8749-ba31016dfd98 > @tools/memory-leak-tests > memlab > @memlab/cli > puppeteer@22.15.0: < 24.15.0 is no longer supported
+warning workspace-aggregator-187c0bda-4b4a-467f-8749-ba31016dfd98 > @tools/memory-leak-tests > memlab > @memlab/core > puppeteer@22.15.0: < 24.15.0 is no longer supported
+warning workspace-aggregator-187c0bda-4b4a-467f-8749-ba31016dfd98 > @tools/memory-leak-tests > memlab > @memlab/heap-analysis > puppeteer@22.15.0: < 24.15.0 is no longer supported
+warning workspace-aggregator-187c0bda-4b4a-467f-8749-ba31016dfd98 > @tools/memory-leak-tests > memlab > @memlab/e2e > puppeteer@22.15.0: < 24.15.0 is no longer supported
+warning workspace-aggregator-187c0bda-4b4a-467f-8749-ba31016dfd98 > @tools/viewer > nyc > spawn-wrap > rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
+warning workspace-aggregator-187c0bda-4b4a-467f-8749-ba31016dfd98 > @tools/viewer > nyc > istanbul-lib-processinfo > uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+warning workspace-aggregator-187c0bda-4b4a-467f-8749-ba31016dfd98 > @tools/viewer > nyc > istanbul-lib-processinfo > rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
 warning typedoc@0.28.20: The engine "pnpm" appears to be invalid.
 warning bare-fs@4.10.0: The engine "bare" appears to be invalid.
 warning bare-buffer@3.7.4: The engine "bare" appears to be invalid.
@@ -81,10 +81,10 @@ warning " > @tools/smart-filters-editor-control@1.0.0" has unmet peer dependency
 warning " > @tools/smart-filters-editor-control@1.0.0" has unmet peer dependency "@fortawesome/react-fontawesome@^0.2.0".
 warning " > @tools/smart-filters-editor-control@1.0.0" has unmet peer dependency "react@^18.2.0".
 warning " > @tools/smart-filters-editor-control@1.0.0" has unmet peer dependency "react-dom@^18.2.0".
-warning "workspace-aggregator-eb0b3964-0ace-41fa-9332-d8b8919c0f82 > @dev/inspector > @fluentui-contrib/react-virtualizer@0.5.4" has unmet peer dependency "@fluentui/react-shared-contexts@>=9.7.2 <10.0.0".
-warning "workspace-aggregator-eb0b3964-0ace-41fa-9332-d8b8919c0f82 > @tools/viewer-configurator > @dnd-kit/modifiers@9.0.0" has unmet peer dependency "@dnd-kit/core@^6.3.0".
-warning "workspace-aggregator-eb0b3964-0ace-41fa-9332-d8b8919c0f82 > @tools/viewer-configurator > @dnd-kit/sortable@10.0.0" has unmet peer dependency "@dnd-kit/core@^6.3.0".
-warning "workspace-aggregator-eb0b3964-0ace-41fa-9332-d8b8919c0f82 > @dev/inspector > @fluentui/react-components > @fluentui/react-list > @fluentui/react-context-selector@9.2.22" has unmet peer dependency "scheduler@>=0.19.0".
+warning "workspace-aggregator-187c0bda-4b4a-467f-8749-ba31016dfd98 > @dev/inspector > @fluentui-contrib/react-virtualizer@0.5.4" has unmet peer dependency "@fluentui/react-shared-contexts@>=9.7.2 <10.0.0".
+warning "workspace-aggregator-187c0bda-4b4a-467f-8749-ba31016dfd98 > @tools/viewer-configurator > @dnd-kit/modifiers@9.0.0" has unmet peer dependency "@dnd-kit/core@^6.3.0".
+warning "workspace-aggregator-187c0bda-4b4a-467f-8749-ba31016dfd98 > @tools/viewer-configurator > @dnd-kit/sortable@10.0.0" has unmet peer dependency "@dnd-kit/core@^6.3.0".
+warning "workspace-aggregator-187c0bda-4b4a-467f-8749-ba31016dfd98 > @dev/inspector > @fluentui/react-components > @fluentui/react-list > @fluentui/react-context-selector@9.2.22" has unmet peer dependency "scheduler@>=0.19.0".
 warning Workspaces can only be enabled in private projects.
 warning Workspaces can only be enabled in private projects.
 warning Ignored scripts due to flag.
@@ -133,10 +133,10 @@ warning " > @tools/smart-filters-editor-control@1.0.0" has unmet peer dependency
 warning " > @tools/smart-filters-editor-control@1.0.0" has unmet peer dependency "@fortawesome/react-fontawesome@^0.2.0".
 warning " > @tools/smart-filters-editor-control@1.0.0" has unmet peer dependency "react@^18.2.0".
 warning " > @tools/smart-filters-editor-control@1.0.0" has unmet peer dependency "react-dom@^18.2.0".
-warning "workspace-aggregator-011fef12-635f-4043-a248-621fa9940269 > @dev/inspector > @fluentui-contrib/react-virtualizer@0.5.4" has unmet peer dependency "@fluentui/react-shared-contexts@>=9.7.2 <10.0.0".
-warning "workspace-aggregator-011fef12-635f-4043-a248-621fa9940269 > @tools/viewer-configurator > @dnd-kit/modifiers@9.0.0" has unmet peer dependency "@dnd-kit/core@^6.3.0".
-warning "workspace-aggregator-011fef12-635f-4043-a248-621fa9940269 > @tools/viewer-configurator > @dnd-kit/sortable@10.0.0" has unmet peer dependency "@dnd-kit/core@^6.3.0".
-warning "workspace-aggregator-011fef12-635f-4043-a248-621fa9940269 > @dev/inspector > @fluentui/react-components > @fluentui/react-accordion > @fluentui/react-context-selector@9.2.22" has unmet peer dependency "scheduler@>=0.19.0".
+warning "workspace-aggregator-8caef316-8daf-4424-b4e4-d78afd3701fd > @dev/inspector > @fluentui-contrib/react-virtualizer@0.5.4" has unmet peer dependency "@fluentui/react-shared-contexts@>=9.7.2 <10.0.0".
+warning "workspace-aggregator-8caef316-8daf-4424-b4e4-d78afd3701fd > @tools/viewer-configurator > @dnd-kit/modifiers@9.0.0" has unmet peer dependency "@dnd-kit/core@^6.3.0".
+warning "workspace-aggregator-8caef316-8daf-4424-b4e4-d78afd3701fd > @tools/viewer-configurator > @dnd-kit/sortable@10.0.0" has unmet peer dependency "@dnd-kit/core@^6.3.0".
+warning "workspace-aggregator-8caef316-8daf-4424-b4e4-d78afd3701fd > @dev/inspector > @fluentui/react-components > @fluentui/react-accordion > @fluentui/react-context-selector@9.2.22" has unmet peer dependency "scheduler@>=0.19.0".
 warning Workspaces can only be enabled in private projects.
 warning Workspaces can only be enabled in private projects.
 warning Ignored scripts due to flag.
@@ -157,29 +157,29 @@ warning jest-environment-jsdom > jsdom > html-encoding-sniffer > whatwg-encoding
 warning jest-junit > uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
 warning rimraf > glob@11.1.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 warning canvas > prebuild-install@7.1.3: No longer maintained. Please contact the author of the relevant native addon; alternatives are available.
-warning workspace-aggregator-c01f8a17-4c6f-46aa-9ec4-375e0a85908a > eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
-warning workspace-aggregator-c01f8a17-4c6f-46aa-9ec4-375e0a85908a > glob@12.0.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
-warning workspace-aggregator-c01f8a17-4c6f-46aa-9ec4-375e0a85908a > @dev/inspector-legacy > @fortawesome/react-fontawesome@0.2.6: v0.2.x is no longer supported. Unless you are still using FontAwesome 5, please update to v3.1.1 or greater.
-warning workspace-aggregator-c01f8a17-4c6f-46aa-9ec4-375e0a85908a > @dev/shared-ui-components > @fortawesome/react-fontawesome@0.2.6: v0.2.x is no longer supported. Unless you are still using FontAwesome 5, please update to v3.1.1 or greater.
-warning workspace-aggregator-c01f8a17-4c6f-46aa-9ec4-375e0a85908a > @tools/smart-filters-debugger > @fortawesome/react-fontawesome@0.2.6: v0.2.x is no longer supported. Unless you are still using FontAwesome 5, please update to v3.1.1 or greater.
-warning workspace-aggregator-c01f8a17-4c6f-46aa-9ec4-375e0a85908a > @tools/smart-filters-editor > @fortawesome/react-fontawesome@0.2.6: v0.2.x is no longer supported. Unless you are still using FontAwesome 5, please update to v3.1.1 or greater.
-warning workspace-aggregator-c01f8a17-4c6f-46aa-9ec4-375e0a85908a > @babylonjs/viewer > @rollup/plugin-commonjs > glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
-warning workspace-aggregator-c01f8a17-4c6f-46aa-9ec4-375e0a85908a > @babylonjs/test-tools > puppeteer@22.15.0: < 24.15.0 is no longer supported
-warning workspace-aggregator-c01f8a17-4c6f-46aa-9ec4-375e0a85908a > @tools/tests > puppeteer@22.15.0: < 24.15.0 is no longer supported
-warning workspace-aggregator-c01f8a17-4c6f-46aa-9ec4-375e0a85908a > @tools/memory-leak-tests > memlab > puppeteer@22.15.0: < 24.15.0 is no longer supported
-warning workspace-aggregator-c01f8a17-4c6f-46aa-9ec4-375e0a85908a > @tools/viewer > nyc > glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
-warning workspace-aggregator-c01f8a17-4c6f-46aa-9ec4-375e0a85908a > @tools/viewer > nyc > rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
-warning workspace-aggregator-c01f8a17-4c6f-46aa-9ec4-375e0a85908a > @tools/viewer > nyc > rimraf > glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
-warning workspace-aggregator-c01f8a17-4c6f-46aa-9ec4-375e0a85908a > @tools/babylon-server > webpack-dev-server > sockjs > uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
-warning workspace-aggregator-c01f8a17-4c6f-46aa-9ec4-375e0a85908a > @tools/tests > @types/jest-image-snapshot > @types/pixelmatch@7.1.0: This is a stub types definition. pixelmatch provides its own type definitions, so you do not need this installed.
-warning workspace-aggregator-c01f8a17-4c6f-46aa-9ec4-375e0a85908a > @tools/memory-leak-tests > memlab > @memlab/e2e > puppeteer@22.15.0: < 24.15.0 is no longer supported
-warning workspace-aggregator-c01f8a17-4c6f-46aa-9ec4-375e0a85908a > @tools/viewer > nyc > spawn-wrap > rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
-warning workspace-aggregator-c01f8a17-4c6f-46aa-9ec4-375e0a85908a > @tools/memory-leak-tests > memlab > @memlab/cli > puppeteer@22.15.0: < 24.15.0 is no longer supported
-warning workspace-aggregator-c01f8a17-4c6f-46aa-9ec4-375e0a85908a > @tools/memory-leak-tests > memlab > @memlab/api > puppeteer@22.15.0: < 24.15.0 is no longer supported
-warning workspace-aggregator-c01f8a17-4c6f-46aa-9ec4-375e0a85908a > @tools/memory-leak-tests > memlab > @memlab/heap-analysis > puppeteer@22.15.0: < 24.15.0 is no longer supported
-warning workspace-aggregator-c01f8a17-4c6f-46aa-9ec4-375e0a85908a > @tools/memory-leak-tests > memlab > @memlab/core > puppeteer@22.15.0: < 24.15.0 is no longer supported
-warning workspace-aggregator-c01f8a17-4c6f-46aa-9ec4-375e0a85908a > @tools/viewer > nyc > istanbul-lib-processinfo > uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
-warning workspace-aggregator-c01f8a17-4c6f-46aa-9ec4-375e0a85908a > @tools/viewer > nyc > istanbul-lib-processinfo > rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
+warning workspace-aggregator-2a1a4836-6049-4504-ba48-1be46c23263b > eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+warning workspace-aggregator-2a1a4836-6049-4504-ba48-1be46c23263b > glob@12.0.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+warning workspace-aggregator-2a1a4836-6049-4504-ba48-1be46c23263b > @dev/inspector-legacy > @fortawesome/react-fontawesome@0.2.6: v0.2.x is no longer supported. Unless you are still using FontAwesome 5, please update to v3.1.1 or greater.
+warning workspace-aggregator-2a1a4836-6049-4504-ba48-1be46c23263b > @dev/shared-ui-components > @fortawesome/react-fontawesome@0.2.6: v0.2.x is no longer supported. Unless you are still using FontAwesome 5, please update to v3.1.1 or greater.
+warning workspace-aggregator-2a1a4836-6049-4504-ba48-1be46c23263b > @tools/smart-filters-debugger > @fortawesome/react-fontawesome@0.2.6: v0.2.x is no longer supported. Unless you are still using FontAwesome 5, please update to v3.1.1 or greater.
+warning workspace-aggregator-2a1a4836-6049-4504-ba48-1be46c23263b > @tools/smart-filters-editor > @fortawesome/react-fontawesome@0.2.6: v0.2.x is no longer supported. Unless you are still using FontAwesome 5, please update to v3.1.1 or greater.
+warning workspace-aggregator-2a1a4836-6049-4504-ba48-1be46c23263b > @babylonjs/test-tools > puppeteer@22.15.0: < 24.15.0 is no longer supported
+warning workspace-aggregator-2a1a4836-6049-4504-ba48-1be46c23263b > @tools/tests > puppeteer@22.15.0: < 24.15.0 is no longer supported
+warning workspace-aggregator-2a1a4836-6049-4504-ba48-1be46c23263b > @babylonjs/viewer > @rollup/plugin-commonjs > glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+warning workspace-aggregator-2a1a4836-6049-4504-ba48-1be46c23263b > @tools/memory-leak-tests > memlab > puppeteer@22.15.0: < 24.15.0 is no longer supported
+warning workspace-aggregator-2a1a4836-6049-4504-ba48-1be46c23263b > @tools/viewer > nyc > glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+warning workspace-aggregator-2a1a4836-6049-4504-ba48-1be46c23263b > @tools/viewer > nyc > rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
+warning workspace-aggregator-2a1a4836-6049-4504-ba48-1be46c23263b > @tools/viewer > nyc > rimraf > glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+warning workspace-aggregator-2a1a4836-6049-4504-ba48-1be46c23263b > @tools/babylon-server > webpack-dev-server > sockjs > uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+warning workspace-aggregator-2a1a4836-6049-4504-ba48-1be46c23263b > @tools/tests > @types/jest-image-snapshot > @types/pixelmatch@7.1.0: This is a stub types definition. pixelmatch provides its own type definitions, so you do not need this installed.
+warning workspace-aggregator-2a1a4836-6049-4504-ba48-1be46c23263b > @tools/memory-leak-tests > memlab > @memlab/api > puppeteer@22.15.0: < 24.15.0 is no longer supported
+warning workspace-aggregator-2a1a4836-6049-4504-ba48-1be46c23263b > @tools/memory-leak-tests > memlab > @memlab/cli > puppeteer@22.15.0: < 24.15.0 is no longer supported
+warning workspace-aggregator-2a1a4836-6049-4504-ba48-1be46c23263b > @tools/memory-leak-tests > memlab > @memlab/e2e > puppeteer@22.15.0: < 24.15.0 is no longer supported
+warning workspace-aggregator-2a1a4836-6049-4504-ba48-1be46c23263b > @tools/viewer > nyc > spawn-wrap > rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
+warning workspace-aggregator-2a1a4836-6049-4504-ba48-1be46c23263b > @tools/memory-leak-tests > memlab > @memlab/heap-analysis > puppeteer@22.15.0: < 24.15.0 is no longer supported
+warning workspace-aggregator-2a1a4836-6049-4504-ba48-1be46c23263b > @tools/memory-leak-tests > memlab > @memlab/core > puppeteer@22.15.0: < 24.15.0 is no longer supported
+warning workspace-aggregator-2a1a4836-6049-4504-ba48-1be46c23263b > @tools/viewer > nyc > istanbul-lib-processinfo > uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+warning workspace-aggregator-2a1a4836-6049-4504-ba48-1be46c23263b > @tools/viewer > nyc > istanbul-lib-processinfo > rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
 warning typedoc@0.28.20: The engine "pnpm" appears to be invalid.
 warning bare-fs@4.10.0: The engine "bare" appears to be invalid.
 warning bare-buffer@3.7.4: The engine "bare" appears to be invalid.
@@ -225,10 +225,10 @@ warning " > @tools/smart-filters-editor-control@1.0.0" has unmet peer dependency
 warning " > @tools/smart-filters-editor-control@1.0.0" has unmet peer dependency "@fortawesome/react-fontawesome@^0.2.0".
 warning " > @tools/smart-filters-editor-control@1.0.0" has unmet peer dependency "react@^18.2.0".
 warning " > @tools/smart-filters-editor-control@1.0.0" has unmet peer dependency "react-dom@^18.2.0".
-warning "workspace-aggregator-c01f8a17-4c6f-46aa-9ec4-375e0a85908a > @dev/inspector > @fluentui-contrib/react-virtualizer@0.5.4" has unmet peer dependency "@fluentui/react-shared-contexts@>=9.7.2 <10.0.0".
-warning "workspace-aggregator-c01f8a17-4c6f-46aa-9ec4-375e0a85908a > @tools/viewer-configurator > @dnd-kit/modifiers@9.0.0" has unmet peer dependency "@dnd-kit/core@^6.3.0".
-warning "workspace-aggregator-c01f8a17-4c6f-46aa-9ec4-375e0a85908a > @tools/viewer-configurator > @dnd-kit/sortable@10.0.0" has unmet peer dependency "@dnd-kit/core@^6.3.0".
-warning "workspace-aggregator-c01f8a17-4c6f-46aa-9ec4-375e0a85908a > @dev/inspector > @fluentui/react-components > @fluentui/react-list > @fluentui/react-context-selector@9.2.22" has unmet peer dependency "scheduler@>=0.19.0".
+warning "workspace-aggregator-2a1a4836-6049-4504-ba48-1be46c23263b > @dev/inspector > @fluentui-contrib/react-virtualizer@0.5.4" has unmet peer dependency "@fluentui/react-shared-contexts@>=9.7.2 <10.0.0".
+warning "workspace-aggregator-2a1a4836-6049-4504-ba48-1be46c23263b > @tools/viewer-configurator > @dnd-kit/modifiers@9.0.0" has unmet peer dependency "@dnd-kit/core@^6.3.0".
+warning "workspace-aggregator-2a1a4836-6049-4504-ba48-1be46c23263b > @tools/viewer-configurator > @dnd-kit/sortable@10.0.0" has unmet peer dependency "@dnd-kit/core@^6.3.0".
+warning "workspace-aggregator-2a1a4836-6049-4504-ba48-1be46c23263b > @dev/inspector > @fluentui/react-components > @fluentui/react-list > @fluentui/react-context-selector@9.2.22" has unmet peer dependency "scheduler@>=0.19.0".
 warning Workspaces can only be enabled in private projects.
 warning Workspaces can only be enabled in private projects.
 warning Ignored scripts due to flag.
@@ -277,10 +277,10 @@ warning " > @tools/smart-filters-editor-control@1.0.0" has unmet peer dependency
 warning " > @tools/smart-filters-editor-control@1.0.0" has unmet peer dependency "@fortawesome/react-fontawesome@^0.2.0".
 warning " > @tools/smart-filters-editor-control@1.0.0" has unmet peer dependency "react@^18.2.0".
 warning " > @tools/smart-filters-editor-control@1.0.0" has unmet peer dependency "react-dom@^18.2.0".
-warning "workspace-aggregator-1b5daa15-4cdc-468c-8736-8091968fbb51 > @dev/inspector > @fluentui-contrib/react-virtualizer@0.5.4" has unmet peer dependency "@fluentui/react-shared-contexts@>=9.7.2 <10.0.0".
-warning "workspace-aggregator-1b5daa15-4cdc-468c-8736-8091968fbb51 > @tools/viewer-configurator > @dnd-kit/modifiers@9.0.0" has unmet peer dependency "@dnd-kit/core@^6.3.0".
-warning "workspace-aggregator-1b5daa15-4cdc-468c-8736-8091968fbb51 > @tools/viewer-configurator > @dnd-kit/sortable@10.0.0" has unmet peer dependency "@dnd-kit/core@^6.3.0".
-warning "workspace-aggregator-1b5daa15-4cdc-468c-8736-8091968fbb51 > @dev/inspector > @fluentui/react-components > @fluentui/react-accordion > @fluentui/react-context-selector@9.2.22" has unmet peer dependency "scheduler@>=0.19.0".
+warning "workspace-aggregator-b1fe84b8-337f-4cee-9ec1-e352e9bb266a > @dev/inspector > @fluentui-contrib/react-virtualizer@0.5.4" has unmet peer dependency "@fluentui/react-shared-contexts@>=9.7.2 <10.0.0".
+warning "workspace-aggregator-b1fe84b8-337f-4cee-9ec1-e352e9bb266a > @tools/viewer-configurator > @dnd-kit/modifiers@9.0.0" has unmet peer dependency "@dnd-kit/core@^6.3.0".
+warning "workspace-aggregator-b1fe84b8-337f-4cee-9ec1-e352e9bb266a > @tools/viewer-configurator > @dnd-kit/sortable@10.0.0" has unmet peer dependency "@dnd-kit/core@^6.3.0".
+warning "workspace-aggregator-b1fe84b8-337f-4cee-9ec1-e352e9bb266a > @dev/inspector > @fluentui/react-components > @fluentui/react-accordion > @fluentui/react-context-selector@9.2.22" has unmet peer dependency "scheduler@>=0.19.0".
 warning Workspaces can only be enabled in private projects.
 warning Workspaces can only be enabled in private projects.
 warning Ignored scripts due to flag.
