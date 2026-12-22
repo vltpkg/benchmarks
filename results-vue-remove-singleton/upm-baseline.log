@@ -1,0 +1,1 @@
+upm: Registry returned 502 for https://registry.npmjs.org/punycode — resolving punycode@^2.3.1 (required by tr46@5.1.1) — resolving tr46@^5.1.0 (required by whatwg-url@14.2.0) — resolving whatwg-url@^14.0.0 (required by jsdom@25.0.1) — resolving jsdom@^25.0.1 (required by root) (EREGISTRY)

@@ -20,6 +20,9 @@
   "bun": {
     "count": 1
   },
+  "deno": {
+    "count": 1
+  },
   "aube": {
     "count": 2
   },

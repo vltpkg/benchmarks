@@ -131,9 +131,9 @@
 ::group::Fetch step
 [94m➤[39m YN0013: │ [38;5;220m9[39m packages were added to the project ([38;5;160m+ 253.95 KiB[39m).
 ::endgroup::
-[94m➤[39m [90mYN0000[39m: └ Completed in 1s 331ms
+[94m➤[39m [90mYN0000[39m: └ Completed in 1s 520ms
 [94m➤[39m [90mYN0000[39m: ┌ Link step
 ::group::Link step
 ::endgroup::
-[94m➤[39m [90mYN0000[39m: └ Completed in 0s 908ms
-[93m➤[39m YN0000: · Done with warnings in 2s 950ms
+[94m➤[39m [90mYN0000[39m: └ Completed in 0s 687ms
+[93m➤[39m YN0000: · Done with warnings in 2s 893ms
