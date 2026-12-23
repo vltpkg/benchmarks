@@ -1,8 +1,6 @@
 {
   "npm": {
-    "count": 1875,
-    "minCount": 1874,
-    "maxCount": 1875
+    "count": 1875
   },
   "yarn": {
     "count": 1833
