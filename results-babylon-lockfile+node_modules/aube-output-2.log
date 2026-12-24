@@ -1,0 +1,49 @@
+ERR_AUBE_TRUST_DOWNGRADE
+
+  × failed to resolve dependencies
+  ╰─▶ trust downgrade for markdown-it@14.4.0 (trustPolicy=no-downgrade):
+      earlier published version 15.1.1 had staged publish approval but this
+      version has no trust evidence
+  help: this is a supply-chain trust failure, not an ordinary version-
+        resolution error. An earlier release (15.1.1) carried staged publish
+        approval, but markdown-it@14.4.0 carries no trust evidence.
+        
+        15.1.1 is a newer release line published before 14.4.0, so markdown-
+        it@14.4.0 looks like a backport published outside the trusted release
+        workflow.
+        
+        This can signal a compromised publisher or tampered release. It can
+        also be benign release-process drift: a maintainer manually published,
+        backported outside the trusted workflow, skipped provenance for
+        convenience, or used a registry that stripped metadata.
+        
+        Before bypassing:
+        1. Inspect the release; this shows its publish time and evidence next
+        to the last trusted release:
+        
+            aube trust check markdown-it@14.4.0
+        
+        Compare the source tag/commit, publisher identity, and tarball with
+        npmjs.org, and confirm the change is expected and nothing appears
+        tampered with.
+        2. Report inconsistent evidence to the relevant upstream owner.
+        Package-release drift belongs with the maintainer; metadata present on
+        npmjs.org but missing from a proxy or mirror belongs with that
+        registry operator.
+        3. Only after review, pin a version that retains evidence or exempt
+        just this version in aube-workspace.yaml (or pnpm-workspace.yaml):
+        
+            trustPolicyExclude:
+              - "markdown-it@14.4.0"
+        
+        For a single command such as dlx, prefix that command instead:
+        
+            npm_config_trust_policy_exclude=markdown-it@14.4.0 aube dlx
+        <package>
+        
+        A bare `markdown-it` exempts every version; `trustPolicy = off`
+        disables this protection for the entire install.
+        
+        Details and known built-in exceptions:
+            https://aube.sh/trust-policy-exceptions
+
