@@ -1,4 +1,0 @@
-[0m[1m[31merror[0m: Failed caching npm package '@rolldown/binding-linux-arm64-gnu@1.3.4'
-
-Caused by:
-    error reading a body from connection
