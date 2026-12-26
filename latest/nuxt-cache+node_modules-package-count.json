@@ -3,16 +3,16 @@
     "count": 452
   },
   "yarn": {
-    "count": 453
+    "count": 452
   },
   "berry": {
-    "count": 465
+    "count": 449
   },
   "zpm": {
-    "count": 546
+    "count": 484
   },
   "pnpm": {
-    "count": 459
+    "count": 447
   },
   "vlt": {
     "count": 441
@@ -21,14 +21,14 @@
     "count": 466
   },
   "deno": {
-    "count": 459,
-    "minCount": 458,
-    "maxCount": 462
+    "count": 447,
+    "minCount": 446,
+    "maxCount": 450
   },
   "aube": {
-    "count": 460
+    "count": 448
   },
   "upm": {
-    "count": 450
+    "count": 438
   }
 }

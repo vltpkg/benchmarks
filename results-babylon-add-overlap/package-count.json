@@ -1,9 +1,9 @@
 {
   "npm": {
-    "count": 1884
+    "count": 1883
   },
   "yarn": {
-    "count": 1844
+    "count": 1843
   },
   "berry": {
     "count": 1909
@@ -12,13 +12,13 @@
     "count": 2870
   },
   "pnpm": {
-    "count": 1796
+    "count": 1795
   },
   "vlt": {
-    "count": 1609
+    "count": 1608
   },
   "bun": {
-    "count": 1698
+    "count": 1697
   },
   "deno": {
     "count": 1569
